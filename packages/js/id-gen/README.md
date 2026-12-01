@@ -71,6 +71,10 @@ Generates a random string of `size` characters (`1` to `65536`) using rejection 
 - `TypeError`: `size` not an integer, `options` not an object, `now`/`random` not functions, `alphabet` not a string, `now()` not an integer, or `random()` returns wrong type or length.
 - `RangeError`: `size` outside `[1, 65536]`, invalid `alphabet`, `now()` outside `[0, 2**48 - 1]`, timestamp overflow in `uuidV7Generator`, or randomness overflow in `ulidGenerator`.
 
+## Runtime support
+
+The default random source is `globalThis.crypto.getRandomValues`. On Node 18 without the global, `node:crypto` is used instead (ESM resolves it asynchronously at load, so call an ID function after the module has finished loading, or pass your own `random`). If no CSPRNG exists, the call throws `Error('id-gen: crypto.getRandomValues is not available')`.
+
 ## Python
 
 A Python version with the same behaviour is available: `pip install hsworks-id-gen` ([source](https://github.com/harshasuraweera/hsworks/tree/main/packages/py/id-gen)).
