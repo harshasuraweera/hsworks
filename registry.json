@@ -55,7 +55,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "text-diff-lite",
@@ -75,7 +75,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "template-mini",
@@ -125,7 +125,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "object-diff",
@@ -225,7 +225,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "relative-time",
@@ -295,7 +295,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "checksum-ids",

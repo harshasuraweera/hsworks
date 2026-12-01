@@ -14,6 +14,11 @@ members = [
     "hsworks-case-convert",
     "hsworks-deep-merge",
     "hsworks-humanize-duration",
+    "hsworks-parse-duration",
+    "hsworks-path-access",
+    "hsworks-pluralize",
+    "hsworks-reading-time",
+    "hsworks-semver-compare",
     "hsworks-slugify",
     "hsworks-smart-truncate",
     "hsworks-strip-ansi",
@@ -978,6 +983,31 @@ source = { editable = "packages/py/deep-merge" }
 name = "hsworks-humanize-duration"
 version = "0.1.0"
 source = { editable = "packages/py/humanize-duration" }
+
+[[package]]
+name = "hsworks-parse-duration"
+version = "0.1.0"
+source = { editable = "packages/py/parse-duration" }
+
+[[package]]
+name = "hsworks-path-access"
+version = "0.1.0"
+source = { editable = "packages/py/path-access" }
+
+[[package]]
+name = "hsworks-pluralize"
+version = "0.1.0"
+source = { editable = "packages/py/pluralize" }
+
+[[package]]
+name = "hsworks-reading-time"
+version = "0.1.0"
+source = { editable = "packages/py/reading-time" }
+
+[[package]]
+name = "hsworks-semver-compare"
+version = "0.1.0"
+source = { editable = "packages/py/semver-compare" }
 
 [[package]]
 name = "hsworks-slugify"

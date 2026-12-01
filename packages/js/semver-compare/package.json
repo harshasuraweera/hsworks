@@ -1,0 +1,34 @@
+{
+  "name": "@hsworks/semver-compare",
+  "version": "0.0.0",
+  "description": "Parse, compare and sort semantic version strings.",
+  "license": "MIT",
+  "author": "hsworks",
+  "keywords": ["semver", "semantic-versioning", "version", "compare", "sort"],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --coverage"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/harshasuraweera/hsworks.git",
+    "directory": "packages/js/semver-compare"
+  },
+  "homepage": "https://hsworks.harshasuraweera.com/#semver-compare",
+  "bugs": "https://github.com/harshasuraweera/hsworks/issues",
+  "publishConfig": { "access": "public", "provenance": true },
+  "engines": { "node": ">=18" }
+}
