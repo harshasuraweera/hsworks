@@ -1,0 +1,12 @@
+// Static site for hsworks.harshasuraweera.com, served by Cloudflare Workers static assets.
+// Build with `npm run site:build`, deploy with `npm run site:deploy` (or the Site workflow on push to main).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hsworks-site",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./site/dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "hsworks.harshasuraweera.com", "custom_domain": true }]
+}

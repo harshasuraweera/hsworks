@@ -27,7 +27,7 @@
     "url": "git+https://github.com/harshasuraweera/hsworks.git",
     "directory": "packages/js/slugify"
   },
-  "homepage": "https://github.com/harshasuraweera/hsworks/tree/main/packages/js/slugify#readme",
+  "homepage": "https://hsworks.harshasuraweera.com/#slugify",
   "bugs": "https://github.com/harshasuraweera/hsworks/issues",
   "publishConfig": { "access": "public", "provenance": true },
   "engines": { "node": ">=18" }

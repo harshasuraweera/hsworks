@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hsworks · small libraries for JavaScript and Python</title>
+<meta name="description" content="Small, focused, dependency-free libraries for JavaScript/TypeScript (npm @hsworks) and Python (PyPI hsworks-*).">
+<meta property="og:title" content="hsworks">
+<meta property="og:description" content="Small, focused, dependency-free libraries for JavaScript and Python.">
+<meta property="og:url" content="{{SITE_URL}}">
+<link rel="canonical" href="{{SITE_URL}}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1d21; --muted: #5d6370; --border: #e4e5e8;
+  --accent: #2f5bd3; --accent-soft: #e9eefc; --code: #f3f4f6;
+  --ok: #17794a; --ok-soft: #e3f4ea; --wip: #9a5b00; --wip-soft: #fbf0dc; --plan: #5d6370; --plan-soft: #eef0f3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111317; --surface: #181b20; --text: #e8eaee; --muted: #9aa1ad; --border: #2a2e35;
+    --accent: #7ea2ff; --accent-soft: #1d2740; --code: #20242b;
+    --ok: #5fd39a; --ok-soft: #15301f; --wip: #f0b65a; --wip-soft: #33270f; --plan: #9aa1ad; --plan-soft: #23272e;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.875rem; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+header.top { border-bottom: 1px solid var(--border); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.brand { font-weight: 700; font-size: 1.15rem; color: var(--text); letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+nav a { color: var(--muted); margin-left: 20px; font-size: 0.95rem; }
+.hero { padding-top: 64px; padding-bottom: 40px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px; max-width: 18ch; }
+.hero p { color: var(--muted); font-size: 1.125rem; max-width: 60ch; margin: 0 0 28px; }
+.install { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; max-width: 720px; }
+.cmd { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 10px 10px 14px; min-width: 0; }
+.cmd code { overflow-x: auto; white-space: nowrap; }
+.cmd .eco { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 8px; }
+.copy { flex: none; border: 1px solid var(--border); background: transparent; color: var(--muted); border-radius: 6px; font-size: 0.75rem; padding: 4px 8px; cursor: pointer; }
+.copy:hover { color: var(--text); }
+.stats { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; }
+.stats div { font-size: 0.9rem; color: var(--muted); }
+.stats strong { display: block; font-size: 1.6rem; color: var(--text); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 24px 0 20px; }
+.controls input { flex: 1 1 240px; min-width: 0; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 6px 12px; font-size: 0.85rem; cursor: pointer; text-transform: capitalize; }
+.chip[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; padding-bottom: 64px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; scroll-margin-top: 16px; }
+.card:target { border-color: var(--accent); }
+.card h3 { margin: 0; font-size: 1.05rem; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card h3 a { color: var(--text); }
+.card p { margin: 0; color: var(--muted); font-size: 0.925rem; flex: 1; }
+.badge { font-size: 0.7rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.badge.available { color: var(--ok); background: var(--ok-soft); }
+.badge.progress { color: var(--wip); background: var(--wip-soft); }
+.badge.planned { color: var(--plan); background: var(--plan-soft); }
+.card .cmd { padding: 6px 6px 6px 10px; border-radius: 8px; background: var(--code); border-color: transparent; }
+.links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; }
+.meta { font-size: 0.75rem; color: var(--muted); text-transform: capitalize; }
+.empty { color: var(--muted); padding: 24px 0 64px; display: none; }
+footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 24px 16px; }
+@media (max-width: 520px) { nav a { margin-left: 14px; } nav a.hide-sm { display: none; } .hero { padding-top: 40px; } .stats { gap: 20px 28px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">hs<span>works</span></a>
+    <nav>
+      <a href="#libraries">Libraries</a>
+      <a class="hide-sm" href="https://www.npmjs.com/org/hsworks">npm</a>
+      <a class="hide-sm" href="https://pypi.org/search/?q=hsworks">PyPI</a>
+      <a href="{{REPO_URL}}">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1>Small libraries that do one thing well.</h1>
+    <p>Focused, fully typed, zero-dependency utilities for JavaScript/TypeScript and Python. Every library ships with the same behaviour in both languages, tested against shared test vectors.</p>
+    <div class="install">
+      <div class="cmd"><code><span class="eco">npm</span>npm install @hsworks/&lt;name&gt;</code></div>
+      <div class="cmd"><code><span class="eco">pip</span>pip install hsworks-&lt;name&gt;</code></div>
+    </div>
+    <div class="stats">
+      <div><strong>{{COUNT_TOTAL}}</strong>libraries planned</div>
+      <div><strong>{{COUNT_AVAILABLE}}</strong>available now</div>
+      <div><strong>2</strong>languages</div>
+      <div><strong>0</strong>runtime dependencies</div>
+    </div>
+  </section>
+
+  <section id="libraries" class="wrap">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search libraries" aria-label="Search libraries">
+      <div class="chips" role="group" aria-label="Filter by category">{{CHIPS}}</div>
+    </div>
+    <div class="grid" id="grid">
+{{CARDS}}
+    </div>
+    <p class="empty" id="empty">No libraries match your search.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>hsworks · MIT licensed</span>
+    <span>Last updated {{UPDATED}}</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const q = document.getElementById('q');
+  const cards = [...document.querySelectorAll('.card')];
+  const chips = [...document.querySelectorAll('.chip')];
+  const empty = document.getElementById('empty');
+  let cat = 'all';
+  const apply = () => {
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    for (const c of cards) {
+      const ok = (cat === 'all' || c.dataset.cat === cat) && (!term || c.dataset.search.includes(term));
+      c.hidden = !ok;
+      if (ok) shown++;
+    }
+    empty.style.display = shown ? 'none' : 'block';
+  };
+  q.addEventListener('input', apply);
+  for (const chip of chips) {
+    chip.addEventListener('click', () => {
+      cat = chip.dataset.cat;
+      for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
+      apply();
+    });
+  }
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('.copy');
+    if (!btn) return;
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      btn.textContent = 'Copied';
+      setTimeout(() => (btn.textContent = 'Copy'), 1500);
+    } catch {}
+  });
+})();
+</script>
+</body>
+</html>

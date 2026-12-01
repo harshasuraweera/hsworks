@@ -35,6 +35,7 @@ const vars = {
   __SCOPE__: cfg.npmScope,
   __PREFIX__: cfg.pypiPrefix,
   __AUTHOR__: cfg.author,
+  __SITE__: cfg.siteUrl,
 };
 const fill = (s) => s.replace(/__[A-Z]+__/g, (m) => vars[m] ?? m);
 

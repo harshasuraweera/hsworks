@@ -20,7 +20,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/harshasuraweera/hsworks/tree/main/packages/py/slugify"
+Homepage = "https://hsworks.harshasuraweera.com/#slugify"
 Source = "https://github.com/harshasuraweera/hsworks/tree/main/packages/py/slugify"
 Issues = "https://github.com/harshasuraweera/hsworks/issues"
 

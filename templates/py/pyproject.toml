@@ -20,7 +20,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/__OWNER__/__REPO__/tree/main/packages/py/__NAME__"
+Homepage = "__SITE__/#__NAME__"
 Source = "https://github.com/__OWNER__/__REPO__/tree/main/packages/py/__NAME__"
 Issues = "https://github.com/__OWNER__/__REPO__/issues"
 

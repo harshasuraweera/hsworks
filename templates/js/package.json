@@ -27,7 +27,7 @@
     "url": "git+https://github.com/__OWNER__/__REPO__.git",
     "directory": "packages/js/__NAME__"
   },
-  "homepage": "https://github.com/__OWNER__/__REPO__/tree/main/packages/js/__NAME__#readme",
+  "homepage": "__SITE__/#__NAME__",
   "bugs": "https://github.com/__OWNER__/__REPO__/issues",
   "publishConfig": { "access": "public", "provenance": true },
   "engines": { "node": ">=18" }
