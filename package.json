@@ -22,7 +22,7 @@
     "lint": "biome check packages/js",
     "format": "biome format --write packages/js",
     "changeset": "changeset",
-    "version-packages": "changeset version",
+    "version-packages": "changeset version && biome format --write packages/js",
     "release": "npm run build && changeset publish",
     "site:build": "node scripts/build-site.mjs",
     "site:dev": "npm run site:build && npx -y wrangler@4.169.1 dev",
