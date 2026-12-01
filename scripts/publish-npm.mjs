@@ -9,8 +9,8 @@
 // - Keeps provenance enabled.
 //
 // Usage: node scripts/publish-npm.mjs [--dry-run]
-// Env:   PUBLISH_DELAY_MS (default 45000), BACKOFF_BASE_MS (default 60000),
-//        BACKOFF_MAX_MS (default 900000), MAX_RETRIES (default 6)
+// Env:   PUBLISH_DELAY_MS (default 45000), BACKOFF_BASE_MS (default 5000),
+//        BACKOFF_MAX_MS (default 40000), MAX_RETRIES (default 4)
 
 import { spawnSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -122,9 +122,9 @@ async function main() {
     publish: npmPublish,
     check: isPublished,
     delayMs: num('PUBLISH_DELAY_MS', 45_000),
-    backoffBaseMs: num('BACKOFF_BASE_MS', 60_000),
-    backoffMaxMs: num('BACKOFF_MAX_MS', 900_000),
-    maxRetries: num('MAX_RETRIES', 6),
+    backoffBaseMs: num('BACKOFF_BASE_MS', 5_000),
+    backoffMaxMs: num('BACKOFF_MAX_MS', 40_000),
+    maxRetries: num('MAX_RETRIES', 4),
     wait: (ms) => sleep(ms),
     log,
   });
