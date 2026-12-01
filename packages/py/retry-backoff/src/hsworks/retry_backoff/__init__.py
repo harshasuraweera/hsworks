@@ -38,7 +38,7 @@ class _Delay:
     random: Callable[[], float]
 
 
-def _to_float(name: str, value: Any, minimum: float) -> float:
+def _to_float(name: str, value: object, minimum: float) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise TypeError(f"{name} must be a number")
     try:
@@ -69,7 +69,7 @@ def _resolve_delay(
     return _Delay(initial, fac, maximum, jitter, random if random is not None else _random.random)
 
 
-def _resolve_retries(retries: Any) -> int:
+def _resolve_retries(retries: object) -> int:
     if isinstance(retries, bool) or not isinstance(retries, (int, float)):
         raise TypeError("retries must be an integer")
     if isinstance(retries, float):

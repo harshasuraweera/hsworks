@@ -37,7 +37,7 @@ def _preview(value: str) -> str:
     return f'"{escaped}"'
 
 
-def _to_int(fn: str, name: str, value: Any) -> int:
+def _to_int(fn: str, name: str, value: object) -> int:
     if isinstance(value, bool) or not isinstance(value, int):
         raise TypeError(f"{fn}: {name} must be an int")
     return value
@@ -84,7 +84,7 @@ def minor_unit_digits(currency: str) -> int:
     return _digits_of("minorUnitDigits", currency)
 
 
-def _opt_str(fn: str, name: str, value: Any) -> str:
+def _opt_str(fn: str, name: str, value: object) -> str:
     if not isinstance(value, str):
         raise TypeError(f"{fn}: {name} must be a string")
     return value

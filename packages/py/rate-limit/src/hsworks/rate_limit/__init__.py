@@ -34,7 +34,7 @@ class RateLimitResult:
     retry_after_ms: int
 
 
-def _number(value: Any, name: str) -> float:
+def _number(value: object, name: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise TypeError(f"{name} must be a number")
     if isinstance(value, int) and abs(value) > _MAX_SAFE:
@@ -42,21 +42,21 @@ def _number(value: Any, name: str) -> float:
     return float(value)
 
 
-def _integer(value: Any, name: str) -> int:
+def _integer(value: object, name: str) -> int:
     number = _number(value, name)
     if not math.isfinite(number) or not number.is_integer() or abs(number) > _MAX_SAFE:
         raise ValueError(f"{name} must be a safe integer")
     return int(number)
 
 
-def _positive_integer(value: Any, name: str) -> int:
+def _positive_integer(value: object, name: str) -> int:
     number = _integer(value, name)
     if number < 1:
         raise ValueError(f"{name} must be a positive safe integer")
     return number
 
 
-def _positive_finite(value: Any, name: str) -> float:
+def _positive_finite(value: object, name: str) -> float:
     number = _number(value, name)
     if not math.isfinite(number) or number <= 0:
         raise ValueError(f"{name} must be a positive finite number")
@@ -68,7 +68,7 @@ def _callable(value: Any, name: str) -> None:
         raise TypeError(f"{name} must be a function")
 
 
-def _count(value: Any, maximum: int, name: str) -> int:
+def _count(value: object, maximum: int, name: str) -> int:
     n = _integer(value, "n")
     if n < 1 or n > maximum:
         raise ValueError(f"n must be an integer from 1 to {name} ({maximum})")
