@@ -25,7 +25,7 @@ Conventions for contributors and agents are in `CLAUDE.md`. Claude Code skills (
 
 ## Releasing
 
-Releases are published only from GitHub Actions (`.github/workflows/release.yml`) on merge to `main`.
+Releases are published only from GitHub Actions (`.github/workflows/release.yml`) on merge to `main`, and only once the repository variable `RELEASE_ENABLED` is set to `true`.
 
 - JS: add a changeset (`npx changeset`). Merging opens a "Version Packages" PR, and merging that PR publishes to npm with provenance.
 - Python: bump `version` in the package's `pyproject.toml`. Any version not yet on PyPI is built and published.

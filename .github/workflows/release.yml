@@ -4,18 +4,20 @@ on:
   push:
     branches: [main]
 
+# Publishing is off until the repository variable RELEASE_ENABLED is set to "true".
 concurrency: release-${{ github.ref }}
 
 jobs:
   npm:
+    if: vars.RELEASE_ENABLED == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write        # changesets pushes the version branch
       pull-requests: write   # and opens the "Version Packages" PR
       id-token: write        # npm trusted publishing + provenance
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -33,14 +35,15 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   pypi:
+    if: vars.RELEASE_ENABLED == 'true'
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
       contents: read
       id-token: write        # PyPI trusted publishing
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
         with:
           python-version: "3.13"
       - name: Build and publish versions not yet on PyPI
