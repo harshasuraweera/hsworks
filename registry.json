@@ -135,7 +135,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "flatten-keys",
@@ -155,7 +155,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "group-by-multi",
@@ -165,7 +165,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "sort-by-keys",
@@ -175,7 +175,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "dedupe-by",
@@ -185,7 +185,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "safe-json",
@@ -195,7 +195,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "schema-lite",
@@ -205,7 +205,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "humanize-duration",
@@ -235,7 +235,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "business-days",
@@ -245,7 +245,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "cron-next",
@@ -255,7 +255,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "tz-offset",
@@ -265,7 +265,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "email-check",
@@ -275,7 +275,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "url-normalize",
@@ -285,7 +285,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "semver-compare",
@@ -305,7 +305,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "password-score",
@@ -315,7 +315,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "id-gen",
@@ -325,7 +325,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "retry-backoff",
@@ -415,7 +415,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "dotenv-validate",
@@ -425,7 +425,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "tiny-logger",
@@ -435,7 +435,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "args-lite",
