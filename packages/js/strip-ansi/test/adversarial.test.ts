@@ -107,7 +107,7 @@ describe('large input', () => {
 
 describe('wrong types', () => {
   it('throws TypeError from both functions', () => {
-    for (const v of [null, undefined, 123, NaN, ['a'], {}, Symbol('x'), new String('a')]) {
+    for (const v of [null, undefined, 123, Number.NaN, ['a'], {}, Symbol('x'), new String('a')]) {
       expect(() => stripAnsi(v as string)).toThrow(TypeError);
       expect(() => hasAnsi(v as string)).toThrow(TypeError);
     }

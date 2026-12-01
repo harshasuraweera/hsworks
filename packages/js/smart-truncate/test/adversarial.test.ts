@@ -100,12 +100,8 @@ describe('unicode', () => {
   });
 
   it('counts combining marks and ZWJ as separate code points (documented)', () => {
-    expect(truncate('ééé', 3, { wordBoundary: false, ellipsis: '' })).toBe(
-      'ée',
-    );
-    expect(truncate('👨‍👩‍👧', 4, { wordBoundary: false, ellipsis: '' })).toBe(
-      '👨‍👩‍',
-    );
+    expect(truncate('ééé', 3, { wordBoundary: false, ellipsis: '' })).toBe('ée');
+    expect(truncate('👨‍👩‍👧', 4, { wordBoundary: false, ellipsis: '' })).toBe('👨‍👩‍');
   });
 
   it('handles RTL and exotic whitespace', () => {
@@ -148,7 +144,19 @@ describe('wrong types and invalid values', () => {
   });
 
   it('throws RangeError for invalid maxLength', () => {
-    for (const v of [-1, 1.5, NaN, Infinity, -Infinity, '5', null, undefined, true, {}, -0.5]) {
+    for (const v of [
+      -1,
+      1.5,
+      Number.NaN,
+      Number.POSITIVE_INFINITY,
+      Number.NEGATIVE_INFINITY,
+      '5',
+      null,
+      undefined,
+      true,
+      {},
+      -0.5,
+    ]) {
       expect(() => truncate('abc', v as unknown as number)).toThrow(RangeError);
     }
   });
@@ -177,7 +185,10 @@ describe('cross-language parity vectors', () => {
     ['שלום עולם טוב', 8, 'start', true, '…', '…טוב'],
     ['x\ty\nz w', 4, 'end', true, '', 'x\ty'],
   ];
-  it.each(vectors)('truncate(%j, %j, %s, %s, %j)', (text, max, position, wb, ellipsis, expected) => {
-    expect(truncate(text, max, { position, wordBoundary: wb, ellipsis })).toBe(expected);
-  });
+  it.each(vectors)(
+    'truncate(%j, %j, %s, %s, %j)',
+    (text, max, position, wb, ellipsis, expected) => {
+      expect(truncate(text, max, { position, wordBoundary: wb, ellipsis })).toBe(expected);
+    },
+  );
 });
