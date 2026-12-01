@@ -32,7 +32,7 @@ class Settled(Generic[R]):
     reason: BaseException | None = None
 
 
-def _validate(items: Any, worker: Any, concurrency: Any) -> float:
+def _validate(items: Any, worker: object, concurrency: object) -> float:
     if isinstance(items, (str, bytes, bytearray)):
         raise TypeError("items must be an iterable that is not a string or bytes")
     try:
