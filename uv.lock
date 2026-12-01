@@ -11,7 +11,7 @@ resolution-markers = [
 
 [manifest]
 members = [
-    "hsuraweera-slugify",
+    "hsworks-slugify",
 ]
 
 [manifest.dependency-groups]
@@ -129,7 +129,6 @@ resolution-markers = [
 dependencies = [
     { name = "colorama", marker = "os_name == 'nt'" },
     { name = "importlib-metadata", version = "9.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10.2'" },
-    { name = "importlib-metadata", version = "10.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_version < '0'" },
     { name = "packaging", version = "26.4", source = { registry = "https://pypi.org/simple" } },
     { name = "pyproject-hooks" },
     { name = "tomli", marker = "python_full_version < '3.11'" },
@@ -961,7 +960,7 @@ wheels = [
 ]
 
 [[package]]
-name = "hsuraweera-slugify"
+name = "hsworks-slugify"
 version = "0.1.0"
 source = { editable = "packages/py/slugify" }
 

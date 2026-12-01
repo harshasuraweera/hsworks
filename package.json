@@ -1,14 +1,14 @@
 {
-  "name": "hsuraweera-libs",
+  "name": "hsworks",
   "private": true,
   "description": "Monorepo of small, dependency-free JavaScript/TypeScript and Python libraries.",
   "license": "MIT",
   "workspaces": ["packages/js/*"],
   "libs": {
     "githubOwner": "harshasuraweera",
-    "githubRepo": "libs",
-    "npmScope": "@hsuraweera",
-    "pypiPrefix": "hsuraweera-",
+    "githubRepo": "hsworks",
+    "npmScope": "@hsworks",
+    "pypiPrefix": "hsworks-",
     "author": "hsuraweera"
   },
   "scripts": {

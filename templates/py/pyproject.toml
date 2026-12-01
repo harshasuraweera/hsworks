@@ -25,7 +25,7 @@ Source = "https://github.com/__OWNER__/__REPO__/tree/main/packages/py/__NAME__"
 Issues = "https://github.com/__OWNER__/__REPO__/issues"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/hsuraweera"]
+packages = ["src/hsworks"]
 
 [tool.hatch.build.targets.sdist]
 include = ["src", "tests", "README.md", "LICENSE"]

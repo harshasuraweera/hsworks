@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "hsuraweera-slugify"
+name = "hsworks-slugify"
 version = "0.1.0"
 description = "Convert any string into a URL-safe slug with Unicode transliteration."
 readme = "README.md"
@@ -20,12 +20,12 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/harshasuraweera/libs/tree/main/packages/py/slugify"
-Source = "https://github.com/harshasuraweera/libs/tree/main/packages/py/slugify"
-Issues = "https://github.com/harshasuraweera/libs/issues"
+Homepage = "https://github.com/harshasuraweera/hsworks/tree/main/packages/py/slugify"
+Source = "https://github.com/harshasuraweera/hsworks/tree/main/packages/py/slugify"
+Issues = "https://github.com/harshasuraweera/hsworks/issues"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/hsuraweera"]
+packages = ["src/hsworks"]
 
 [tool.hatch.build.targets.sdist]
 include = ["src", "tests", "README.md", "LICENSE"]

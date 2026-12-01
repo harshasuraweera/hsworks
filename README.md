@@ -1,11 +1,11 @@
-# libs
+# hsworks
 
 Small, focused, dependency-free libraries for JavaScript/TypeScript and Python, developed in one monorepo.
 
 | Ecosystem | Package name | Source |
 | --- | --- | --- |
-| npm | `@hsuraweera/<name>` | `packages/js/<name>` |
-| PyPI | `hsuraweera-<name>` (import `hsuraweera.<name>`) | `packages/py/<name>` |
+| npm | `@hsworks/<name>` | `packages/js/<name>` |
+| PyPI | `hsworks-<name>` (import `hsworks.<name>`) | `packages/py/<name>` |
 
 See `registry.json` for the full list and the status of each library.
 
@@ -32,7 +32,7 @@ Releases are published only from GitHub Actions (`.github/workflows/release.yml`
 
 One-time setup per package:
 
-- PyPI: add a pending trusted publisher (owner `harshasuraweera`, repo `libs`, workflow `release.yml`, environment `pypi`).
+- PyPI: add a pending trusted publisher (owner `harshasuraweera`, repo `hsworks`, workflow `release.yml`, environment `pypi`).
 - npm: the first publish of a new package uses the `NPM_TOKEN` secret. After that, configure trusted publishing for the package on npmjs.com and the token is no longer needed for it.
 
 ## License

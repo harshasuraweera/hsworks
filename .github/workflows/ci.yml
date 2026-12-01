@@ -47,6 +47,6 @@ jobs:
             name=$(basename "$dir"); snake=${name//-/_}
             echo "::group::$name"
             uv run mypy "$dir/src"
-            uv run pytest "$dir" --cov="hsuraweera.$snake" --cov-fail-under=90
+            uv run pytest "$dir" --cov="hsworks.$snake" --cov-fail-under=90
             echo "::endgroup::"
           done

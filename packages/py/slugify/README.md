@@ -1,8 +1,8 @@
-# hsuraweera-slugify
+# hsworks-slugify
 
-[![PyPI](https://img.shields.io/pypi/v/hsuraweera-slugify.svg)](https://pypi.org/project/hsuraweera-slugify/)
-[![Python](https://img.shields.io/pypi/pyversions/hsuraweera-slugify.svg)](https://pypi.org/project/hsuraweera-slugify/)
-[![CI](https://github.com/harshasuraweera/libs/actions/workflows/ci.yml/badge.svg)](https://github.com/harshasuraweera/libs/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/hsworks-slugify.svg)](https://pypi.org/project/hsworks-slugify/)
+[![Python](https://img.shields.io/pypi/pyversions/hsworks-slugify.svg)](https://pypi.org/project/hsworks-slugify/)
+[![CI](https://github.com/harshasuraweera/hsworks/actions/workflows/ci.yml/badge.svg)](https://github.com/harshasuraweera/hsworks/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 Convert any string into a URL-safe slug with Unicode transliteration.
@@ -12,13 +12,13 @@ Zero dependencies. Fully typed. Python 3.9+.
 ## Install
 
 ```sh
-pip install hsuraweera-slugify
+pip install hsworks-slugify
 ```
 
 ## Usage
 
 ```python
-from hsuraweera.slugify import slugify
+from hsworks.slugify import slugify
 
 slugify("Crème Brûlée & Café!")                       # 'creme-brulee-and-cafe'
 slugify("Hello World", separator="_")                 # 'hello_world'
@@ -51,7 +51,7 @@ Raises:
 
 ## JavaScript
 
-The same behaviour is available for JavaScript/TypeScript: `npm install @hsuraweera/slugify` ([source](https://github.com/harshasuraweera/libs/tree/main/packages/js/slugify)).
+The same behaviour is available for JavaScript/TypeScript: `npm install @hsworks/slugify` ([source](https://github.com/harshasuraweera/hsworks/tree/main/packages/js/slugify)).
 
 ## License
 

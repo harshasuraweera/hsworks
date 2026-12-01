@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
-from hsuraweera.slugify import slugify
+from hsworks.slugify import slugify
 
 VECTORS = [
     ("Hello World", "hello-world"),

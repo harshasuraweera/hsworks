@@ -18,7 +18,7 @@ pip install __PREFIX____NAME__
 ## Usage
 
 ```python
-from hsuraweera.__SNAKE__ import placeholder  # TODO: real usage
+from hsworks.__SNAKE__ import placeholder  # TODO: real usage
 ```
 
 ## API

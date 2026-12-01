@@ -21,8 +21,8 @@ Run all of these for `<name>` and report each result. Every check must pass.
 1. `uv sync --all-packages`
 2. `uv run ruff check packages/py/<name>` and `uv run ruff format --check packages/py/<name>`
 3. `uv run mypy packages/py/<name>/src`
-4. `uv run pytest packages/py/<name> --cov=hsuraweera.<snake_name> --cov-fail-under=90`
-5. `uv build --package hsuraweera-<name> --out-dir dist-check/<name>` then `uv run twine check dist-check/<name>/*`; delete `dist-check/` afterwards.
+4. `uv run pytest packages/py/<name> --cov=hsworks.<snake_name> --cov-fail-under=90`
+5. `uv build --package hsworks-<name> --out-dir dist-check/<name>` then `uv run twine check dist-check/<name>/*`; delete `dist-check/` afterwards.
 
 ## Both
 

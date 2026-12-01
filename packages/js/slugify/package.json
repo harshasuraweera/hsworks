@@ -1,5 +1,5 @@
 {
-  "name": "@hsuraweera/slugify",
+  "name": "@hsworks/slugify",
   "version": "0.0.0",
   "description": "Convert any string into a URL-safe slug with Unicode transliteration.",
   "license": "MIT",
@@ -24,11 +24,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/harshasuraweera/libs.git",
+    "url": "git+https://github.com/harshasuraweera/hsworks.git",
     "directory": "packages/js/slugify"
   },
-  "homepage": "https://github.com/harshasuraweera/libs/tree/main/packages/js/slugify#readme",
-  "bugs": "https://github.com/harshasuraweera/libs/issues",
+  "homepage": "https://github.com/harshasuraweera/hsworks/tree/main/packages/js/slugify#readme",
+  "bugs": "https://github.com/harshasuraweera/hsworks/issues",
   "publishConfig": { "access": "public", "provenance": true },
   "engines": { "node": ">=18" }
 }

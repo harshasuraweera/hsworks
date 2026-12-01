@@ -1,7 +1,7 @@
-# @hsuraweera/slugify
+# @hsworks/slugify
 
-[![npm](https://img.shields.io/npm/v/@hsuraweera/slugify.svg)](https://www.npmjs.com/package/@hsuraweera/slugify)
-[![CI](https://github.com/harshasuraweera/libs/actions/workflows/ci.yml/badge.svg)](https://github.com/harshasuraweera/libs/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@hsworks/slugify.svg)](https://www.npmjs.com/package/@hsworks/slugify)
+[![CI](https://github.com/harshasuraweera/hsworks/actions/workflows/ci.yml/badge.svg)](https://github.com/harshasuraweera/hsworks/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 Convert any string into a URL-safe slug with Unicode transliteration.
@@ -11,13 +11,13 @@ Zero dependencies. ESM and CommonJS. Fully typed.
 ## Install
 
 ```sh
-npm install @hsuraweera/slugify
+npm install @hsworks/slugify
 ```
 
 ## Usage
 
 ```ts
-import { slugify } from '@hsuraweera/slugify';
+import { slugify } from '@hsworks/slugify';
 
 slugify('Crème Brûlée & Café!');                         // 'creme-brulee-and-cafe'
 slugify('Hello World', { separator: '_' });               // 'hello_world'
@@ -50,7 +50,7 @@ Errors:
 
 ## Python
 
-The same behaviour is available for Python: `pip install hsuraweera-slugify` ([source](https://github.com/harshasuraweera/libs/tree/main/packages/py/slugify)).
+The same behaviour is available for Python: `pip install hsworks-slugify` ([source](https://github.com/harshasuraweera/hsworks/tree/main/packages/py/slugify)).
 
 ## License
 

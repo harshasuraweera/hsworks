@@ -1,4 +1,4 @@
-from hsuraweera.__SNAKE__ import placeholder
+from hsworks.__SNAKE__ import placeholder
 
 
 def test_works() -> None:
