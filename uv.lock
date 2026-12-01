@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.9"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -11,22 +11,41 @@ resolution-markers = [
 
 [manifest]
 members = [
+    "hsworks-business-days",
     "hsworks-case-convert",
+    "hsworks-checksum-ids",
+    "hsworks-chunkify",
+    "hsworks-cron-next",
+    "hsworks-dedupe-by",
     "hsworks-deep-merge",
+    "hsworks-dotenv-validate",
+    "hsworks-email-check",
+    "hsworks-env-config",
     "hsworks-flatten-keys",
     "hsworks-fuzzy-score",
+    "hsworks-group-by-multi",
     "hsworks-humanize-duration",
+    "hsworks-id-gen",
     "hsworks-mask-sensitive",
+    "hsworks-object-diff",
     "hsworks-parse-duration",
+    "hsworks-password-score",
     "hsworks-path-access",
     "hsworks-pluralize",
     "hsworks-reading-time",
+    "hsworks-relative-time",
+    "hsworks-safe-json",
+    "hsworks-schema-lite",
     "hsworks-semver-compare",
     "hsworks-slugify",
     "hsworks-smart-truncate",
+    "hsworks-sort-by-keys",
     "hsworks-strip-ansi",
     "hsworks-template-mini",
     "hsworks-text-diff-lite",
+    "hsworks-tiny-logger",
+    "hsworks-tz-offset",
+    "hsworks-url-normalize",
 ]
 
 [manifest.dependency-groups]
@@ -975,14 +994,54 @@ wheels = [
 ]
 
 [[package]]
+name = "hsworks-business-days"
+version = "0.1.0"
+source = { editable = "packages/py/business-days" }
+
+[[package]]
 name = "hsworks-case-convert"
 version = "0.1.0"
 source = { editable = "packages/py/case-convert" }
 
 [[package]]
+name = "hsworks-checksum-ids"
+version = "0.1.0"
+source = { editable = "packages/py/checksum-ids" }
+
+[[package]]
+name = "hsworks-chunkify"
+version = "0.1.0"
+source = { editable = "packages/py/chunkify" }
+
+[[package]]
+name = "hsworks-cron-next"
+version = "0.1.0"
+source = { editable = "packages/py/cron-next" }
+
+[[package]]
+name = "hsworks-dedupe-by"
+version = "0.1.0"
+source = { editable = "packages/py/dedupe-by" }
+
+[[package]]
 name = "hsworks-deep-merge"
 version = "0.1.0"
 source = { editable = "packages/py/deep-merge" }
+
+[[package]]
+name = "hsworks-dotenv-validate"
+version = "0.1.0"
+source = { editable = "packages/py/dotenv-validate" }
+
+[[package]]
+name = "hsworks-email-check"
+version = "0.1.0"
+source = { editable = "packages/py/email-check" }
+
+[[package]]
+name = "hsworks-env-config"
+version = "0.1.0"
+source = { editable = "packages/py/env-config" }
 
 [[package]]
 name = "hsworks-flatten-keys"
@@ -995,9 +1054,19 @@ version = "0.1.0"
 source = { editable = "packages/py/fuzzy-score" }
 
 [[package]]
+name = "hsworks-group-by-multi"
+version = "0.1.0"
+source = { editable = "packages/py/group-by-multi" }
+
+[[package]]
 name = "hsworks-humanize-duration"
 version = "0.1.0"
 source = { editable = "packages/py/humanize-duration" }
+
+[[package]]
+name = "hsworks-id-gen"
+version = "0.1.0"
+source = { editable = "packages/py/id-gen" }
 
 [[package]]
 name = "hsworks-mask-sensitive"
@@ -1005,9 +1074,19 @@ version = "0.1.0"
 source = { editable = "packages/py/mask-sensitive" }
 
 [[package]]
+name = "hsworks-object-diff"
+version = "0.1.0"
+source = { editable = "packages/py/object-diff" }
+
+[[package]]
 name = "hsworks-parse-duration"
 version = "0.1.0"
 source = { editable = "packages/py/parse-duration" }
+
+[[package]]
+name = "hsworks-password-score"
+version = "0.1.0"
+source = { editable = "packages/py/password-score" }
 
 [[package]]
 name = "hsworks-path-access"
@@ -1025,6 +1104,21 @@ version = "0.1.0"
 source = { editable = "packages/py/reading-time" }
 
 [[package]]
+name = "hsworks-relative-time"
+version = "0.1.0"
+source = { editable = "packages/py/relative-time" }
+
+[[package]]
+name = "hsworks-safe-json"
+version = "0.1.0"
+source = { editable = "packages/py/safe-json" }
+
+[[package]]
+name = "hsworks-schema-lite"
+version = "0.1.0"
+source = { editable = "packages/py/schema-lite" }
+
+[[package]]
 name = "hsworks-semver-compare"
 version = "0.1.0"
 source = { editable = "packages/py/semver-compare" }
@@ -1040,6 +1134,11 @@ version = "0.1.0"
 source = { editable = "packages/py/smart-truncate" }
 
 [[package]]
+name = "hsworks-sort-by-keys"
+version = "0.1.0"
+source = { editable = "packages/py/sort-by-keys" }
+
+[[package]]
 name = "hsworks-strip-ansi"
 version = "0.1.0"
 source = { editable = "packages/py/strip-ansi" }
@@ -1053,6 +1152,21 @@ source = { editable = "packages/py/template-mini" }
 name = "hsworks-text-diff-lite"
 version = "0.1.0"
 source = { editable = "packages/py/text-diff-lite" }
+
+[[package]]
+name = "hsworks-tiny-logger"
+version = "0.1.0"
+source = { editable = "packages/py/tiny-logger" }
+
+[[package]]
+name = "hsworks-tz-offset"
+version = "0.1.0"
+source = { editable = "packages/py/tz-offset" }
+
+[[package]]
+name = "hsworks-url-normalize"
+version = "0.1.0"
+source = { editable = "packages/py/url-normalize" }
 
 [[package]]
 name = "id"

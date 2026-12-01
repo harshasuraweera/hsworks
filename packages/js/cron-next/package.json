@@ -1,0 +1,34 @@
+{
+  "name": "@hsworks/cron-next",
+  "version": "0.0.0",
+  "description": "Parse cron expressions and compute next and previous run times.",
+  "license": "MIT",
+  "author": "hsworks",
+  "keywords": ["cron", "schedule", "scheduler", "datetime", "utc"],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --coverage"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/harshasuraweera/hsworks.git",
+    "directory": "packages/js/cron-next"
+  },
+  "homepage": "https://hsworks.harshasuraweera.com/#cron-next",
+  "bugs": "https://github.com/harshasuraweera/hsworks/issues",
+  "publishConfig": { "access": "public", "provenance": true },
+  "engines": { "node": ">=18" }
+}
