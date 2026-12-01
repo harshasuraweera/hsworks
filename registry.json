@@ -335,7 +335,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "rate-limit",
@@ -345,7 +345,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "debounce-throttle",
@@ -355,7 +355,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "with-timeout",
@@ -365,7 +365,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "circuit-breaker",
@@ -375,7 +375,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "memo-ttl",
@@ -385,7 +385,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "lru-lite",
@@ -395,7 +395,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "promise-pool",
@@ -405,7 +405,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "env-config",
@@ -445,7 +445,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "progress-bar",
@@ -455,7 +455,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "filesize",
@@ -465,7 +465,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "glob-match",
@@ -475,7 +475,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "color-convert",
@@ -485,7 +485,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "money-format",
@@ -495,7 +495,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "md-table",
@@ -505,7 +505,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     }
   ]
 }

@@ -1,0 +1,41 @@
+{
+  "name": "@hsworks/circuit-breaker",
+  "version": "0.0.0",
+  "description": "Circuit breaker for unreliable calls with half-open probing.",
+  "license": "MIT",
+  "author": "hsworks",
+  "keywords": [
+    "circuit-breaker",
+    "resilience",
+    "fault-tolerance",
+    "retry",
+    "half-open",
+    "reliability"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --coverage"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/harshasuraweera/hsworks.git",
+    "directory": "packages/js/circuit-breaker"
+  },
+  "homepage": "https://hsworks.harshasuraweera.com/#circuit-breaker",
+  "bugs": "https://github.com/harshasuraweera/hsworks/issues",
+  "publishConfig": { "access": "public", "provenance": true },
+  "engines": { "node": ">=18" }
+}
