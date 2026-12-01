@@ -8,7 +8,7 @@ import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Any
+from typing import Any, cast
 
 __all__ = ["ConfigError", "ConfigIssue", "Field", "load_config"]
 
@@ -335,7 +335,9 @@ def _validate_field(key: str, field: object, prefix: str) -> _ValidatedField:
         "number",
         "list",
     ):
-        raise ValueError(f'load_config: min/max is not supported for type "{field.type}" on "{key}"')
+        raise ValueError(
+            f'load_config: min/max is not supported for type "{field.type}" on "{key}"'
+        )
     if field.min is not None and field.max is not None and field.min > field.max:
         raise ValueError(f'load_config: min ({field.min}) exceeds max ({field.max}) on "{key}"')
 
@@ -528,9 +530,7 @@ def load_config(
             env_val = env_map[field.env_name]
             if env_val is not None:
                 if not isinstance(env_val, str):
-                    raise TypeError(
-                        f'load_config: env["{field.env_name}"] must be a str or None'
-                    )
+                    raise TypeError(f'load_config: env["{field.env_name}"] must be a str or None')
                 raw = env_val
             elif dotenv_map is not None and field.env_name in dotenv_map:
                 raw = dotenv_map[field.env_name]
@@ -540,7 +540,7 @@ def load_config(
         if raw is None or (raw == "" and not field.allow_empty):
             if field.has_default:
                 result[field.key] = (
-                    list(field.default_value)  # type: ignore[arg-type]
+                    list(cast("tuple[str, ...]", field.default_value))
                     if field.type == "list"
                     else field.default_value
                 )

@@ -77,6 +77,8 @@ Validates `env: Readonly<Record<string, string | undefined>>` against `schema: R
 | `max` | `number` | `undefined` | Inclusive upper bound (`integer` / `number` only). |
 | `oneOf` | `readonly string[]` | `undefined` | Allowed raw values (`string` only, case-sensitive). |
 
+The result is `EnvResult { ok: boolean; values: Record<string, string | number | boolean>; errors: EnvIssue[] }`, where `ok` is `true` when `errors` is empty and each `EnvIssue` is `{ key: string; code: 'missing' | 'invalid_type' | 'out_of_range' | 'not_allowed'; message: string }`. There is at most one issue per key, in schema order. Messages are `<KEY> is required`, `<KEY> must be an integer` (or `a number`, `a boolean`), `<KEY> is out of range` and `<KEY> must be one of: a, b`. Invalid values are returned in `errors`, never thrown.
+
 Errors:
 
 - `TypeError` if `env` or `schema` is not an object, any schema rule field has the wrong type, or an `env` value for a schema key is neither a string nor `undefined`.

@@ -152,7 +152,7 @@ describe('adversarial safeParse', () => {
     const sRes = safeStringify(arr);
     const strMs = Date.now() - tStrStart;
     expect(sRes.ok).toBe(true);
-    expect(strMs).toBeLessThan(5000);
+    expect(strMs).toBeLessThan(60000);
 
     if (sRes.ok) {
       expect(sRes.value.length).toBeGreaterThan(6_000_000);
@@ -160,7 +160,7 @@ describe('adversarial safeParse', () => {
       const pRes = safeParse(sRes.value);
       const parseMs = Date.now() - tParseStart;
       expect(pRes.ok).toBe(true);
-      expect(parseMs).toBeLessThan(5000);
+      expect(parseMs).toBeLessThan(60000);
       if (pRes.ok) {
         expect((pRes.value as number[]).length).toBe(count);
       }

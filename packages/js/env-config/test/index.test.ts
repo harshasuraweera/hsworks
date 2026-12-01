@@ -34,9 +34,7 @@ describe('env-config shared vectors', () => {
     const err = caught as ConfigError;
     expect(err.name).toBe('ConfigError');
     expect(err.message).toBe('loadConfig: invalid configuration: DB_URL is required');
-    expect(err.issues).toEqual([
-      { env: 'DB_URL', code: 'missing', message: 'DB_URL is required' },
-    ]);
+    expect(err.issues).toEqual([{ env: 'DB_URL', code: 'missing', message: 'DB_URL is required' }]);
   });
 
   it('parses case-insensitive ASCII booleans', () => {
@@ -223,10 +221,7 @@ describe('dotenv grammar shared vectors', () => {
   });
 
   it('handles comments, blank lines, and CRLF', () => {
-    const config = loadConfig(
-      { a: {}, b: {} },
-      { dotenv: '# c\r\n\r\nA=1\r\nB=2\r\n', env: {} },
-    );
+    const config = loadConfig({ a: {}, b: {} }, { dotenv: '# c\r\n\r\nA=1\r\nB=2\r\n', env: {} });
     expect(config).toEqual({ a: '1', b: '2' });
   });
 
@@ -360,9 +355,9 @@ describe('schema, coercion, and edge cases', () => {
     expect(() =>
       loadConfig({ a: { type: 'integer', default: '3000' as unknown as number } }, { env: {} }),
     ).toThrow(TypeError);
-    expect(() =>
-      loadConfig({ a: { type: 'integer', default: 1.5 } }, { env: {} }),
-    ).toThrow(TypeError);
+    expect(() => loadConfig({ a: { type: 'integer', default: 1.5 } }, { env: {} })).toThrow(
+      TypeError,
+    );
     expect(() =>
       loadConfig({ a: { type: 'boolean', default: 1 as unknown as boolean } }, { env: {} }),
     ).toThrow(TypeError);

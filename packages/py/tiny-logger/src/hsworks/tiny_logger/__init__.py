@@ -143,6 +143,14 @@ class Logger:
 
     __slots__ = ("_clock", "_fields", "_format", "_name", "_redact", "_threshold", "_write")
 
+    _clock: Callable[[], float]
+    _fields: dict[str, object]
+    _format: str
+    _name: str | None
+    _redact: frozenset[str]
+    _threshold: int
+    _write: Callable[[str], None]
+
     def __init__(
         self,
         *,

@@ -123,12 +123,7 @@ def _validate_local(local: str, allow_unicode_local: bool) -> int | EmailCheck:
 
 
 def _is_ascii_label_char(cp: int) -> bool:
-    return (
-        (0x61 <= cp <= 0x7A)
-        or (0x41 <= cp <= 0x5A)
-        or (0x30 <= cp <= 0x39)
-        or cp == 0x2D
-    )
+    return (0x61 <= cp <= 0x7A) or (0x41 <= cp <= 0x5A) or (0x30 <= cp <= 0x39) or cp == 0x2D
 
 
 def _ascii_lower(text: str) -> str:

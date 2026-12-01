@@ -90,8 +90,8 @@ describe('url-normalize adversarial', () => {
     for (const url of badUrls) {
       expect(() => normalizeUrl(url)).toThrow(RangeError);
     }
-    // Non-ASCII whitespace U+00A0 is not trimmed: invalid in host, percent-encoded in path.
-    expect(() => normalizeUrl('\u00A0http://a.com')).toThrow(RangeError);
+    // U+00A0 is not trimmed; the input is scheme-less, so it joins a Punycode-encoded host label.
+    expect(normalizeUrl(' http://a.com')).toBe('https://xn--http-uea/a.com');
     expect(normalizeUrl('http://a.com/\u00A0')).toBe('http://a.com/%C2%A0');
   });
 
@@ -150,8 +150,8 @@ describe('url-normalize adversarial', () => {
   });
 
   it('handles scheme-like edge strings', () => {
-    // Starts with digit so does not match scheme regex; treated as host with bad port '//a.com' -> RangeError
-    expect(() => normalizeUrl('1http://a.com')).toThrow(RangeError);
+    // Starts with a digit so it is not a scheme: scheme-less host '1http' with an empty port.
+    expect(normalizeUrl('1http://a.com')).toBe('https://1http/a.com');
     expect(normalizeUrl('localhost:3000/test')).toBe('https://localhost:3000/test');
     expect(normalizeUrl('https://a.com', { defaultScheme: null })).toBe('https://a.com');
     expect(normalizeUrl('http://a.com', { defaultScheme: null, forceHttps: true })).toBe(

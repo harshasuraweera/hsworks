@@ -184,8 +184,7 @@ def test_readme_examples() -> None:
 
     log.child({"req": 7}).warn("slow")
     assert lines[1] == (
-        '{"time":"2023-11-14T22:13:20.000Z","level":"warn",'
-        '"name":"app","msg":"slow","v":1,"req":7}'
+        '{"time":"2023-11-14T22:13:20.000Z","level":"warn","name":"app","msg":"slow","v":1,"req":7}'
     )
 
     pretty_lines: list[str] = []

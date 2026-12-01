@@ -16,6 +16,20 @@ from hsworks.tz_offset import (
     to_local,
 )
 
+
+def _tzdata_available() -> bool:
+    try:
+        zoneinfo.ZoneInfo("America/New_York")
+    except zoneinfo.ZoneInfoNotFoundError:
+        return False
+    return True
+
+
+requires_tzdata = pytest.mark.skipif(
+    not _tzdata_available(),
+    reason="system time zone database (tzdata) is not available",
+)
+
 MIN_INSTANT = -2_208_988_800_000
 MAX_INSTANT = 7_258_118_400_000
 
@@ -77,17 +91,6 @@ def test_boundary_instants_and_negative_milliseconds() -> None:
         weekday=2,
         offset_minutes=0,
     )
-    assert to_local(MIN_INSTANT, "America/New_York") == LocalTime(
-        year=1899,
-        month=12,
-        day=31,
-        hour=19,
-        minute=0,
-        second=0,
-        millisecond=0,
-        weekday=0,
-        offset_minutes=-300,
-    )
     assert to_local(-1, "UTC") == LocalTime(
         year=1969,
         month=12,
@@ -98,6 +101,21 @@ def test_boundary_instants_and_negative_milliseconds() -> None:
         millisecond=999,
         weekday=3,
         offset_minutes=0,
+    )
+
+
+@requires_tzdata
+def test_boundary_instants_named_zone() -> None:
+    assert to_local(MIN_INSTANT, "America/New_York") == LocalTime(
+        year=1899,
+        month=12,
+        day=31,
+        hour=19,
+        minute=0,
+        second=0,
+        millisecond=0,
+        weekday=0,
+        offset_minutes=-300,
     )
     assert to_local(-1, "America/New_York") == LocalTime(
         year=1969,
@@ -184,6 +202,7 @@ def test_hostile_long_timezone_linear_time() -> None:
         get_offset(0, hostile)
 
 
+@requires_tzdata
 def test_etc_gmt_posix_signs() -> None:
     assert is_valid_time_zone("Etc/GMT+5") is True
     assert is_valid_time_zone("Etc/GMT-5") is True
@@ -191,10 +210,16 @@ def test_etc_gmt_posix_signs() -> None:
     assert get_offset(0, "Etc/GMT-5") == 300
 
 
-def test_roundtrip_and_localtime_immutability() -> None:
-    local = to_local(utc_ms(2024, 6, 15, 12, 34, 56, 789), "Pacific/Chatham")
+def test_localtime_immutability() -> None:
+    local = to_local(utc_ms(2024, 6, 15, 12, 34, 56, 789), "UTC")
     with pytest.raises(FrozenInstanceError):
         local.hour = 0  # type: ignore[misc]
+
+
+@pytest.mark.parametrize("tz", ["UTC", "Asia/Kolkata", "Pacific/Chatham", "Pacific/Auckland"])
+def test_roundtrip(tz: str) -> None:
+    if tz != "UTC" and not _tzdata_available():
+        pytest.skip("system time zone database (tzdata) is not available")
 
     instants = [
         MIN_INSTANT,
@@ -207,11 +232,11 @@ def test_roundtrip_and_localtime_immutability() -> None:
         MAX_INSTANT - 1,
     ]
     for instant in instants:
-        for tz in ("UTC", "Asia/Kolkata", "Pacific/Chatham", "Pacific/Auckland"):
-            lt = to_local(instant, tz)
-            assert from_local(lt, tz, disambiguation="reject") == instant
+        lt = to_local(instant, tz)
+        assert from_local(lt, tz, disambiguation="reject") == instant
 
 
+@requires_tzdata
 def test_gap_overlap_boundaries_and_lord_howe() -> None:
     gap_start = {"year": 2024, "month": 3, "day": 10, "hour": 2, "minute": 0}
     with pytest.raises(ValueError):
@@ -277,6 +302,14 @@ def test_from_local_calendar_and_mapping_validation() -> None:
         with pytest.raises(ValueError):
             from_local(bad_date, "UTC")
 
+    for bad_parts in (None, "2024-01-01", [2024, 1, 1], 42):
+        with pytest.raises(TypeError):
+            from_local(bad_parts, "UTC")  # type: ignore[arg-type]
+    _check_mapping_types()
+
+
+@requires_tzdata
+def test_from_local_range_edges_named_zones() -> None:
     assert (
         from_local({"year": 1899, "month": 12, "day": 31, "hour": 19}, "America/New_York")
         == MIN_INSTANT
@@ -300,10 +333,8 @@ def test_from_local_calendar_and_mapping_validation() -> None:
     with pytest.raises(ValueError):
         from_local({"year": 2199, "month": 12, "day": 31, "hour": 19}, "America/New_York")
 
-    for bad_parts in (None, "2024-01-01", [2024, 1, 1], 42):
-        with pytest.raises(TypeError):
-            from_local(bad_parts, "UTC")  # type: ignore[arg-type]
 
+def _check_mapping_types() -> None:
     for bad_mapping in (
         {"month": 1, "day": 1},
         {"year": 2024, "day": 1},

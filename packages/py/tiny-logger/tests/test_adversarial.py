@@ -27,7 +27,7 @@ def test_clock_boundaries() -> None:
     log.info("frac")
     current = MAX_CLOCK_MS
     log.info("max")
-    current = MAX_CLOCK_MS + 0.999
+    current = MAX_CLOCK_MS + 0.5
     log.info("max-frac")
 
     assert lines == [
@@ -320,7 +320,7 @@ def test_large_input_linear_time() -> None:
     elapsed = time.perf_counter() - start
 
     assert len(lines) == 2
-    assert lines[0].startswith("22:13:20.000 INFO  " + "a" * 50_000 + " k_0=0")
+    assert lines[0].startswith("22:13:20.000 INFO  " + "a" * 50_000 + " " * 50_000 + " k_0=0")
     assert elapsed < 2.0
 
 

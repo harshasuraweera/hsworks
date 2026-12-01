@@ -115,6 +115,8 @@ def test_vectors(
 def test_readme_examples() -> None:
     assert is_email("user@example.com") is True
     assert is_email("user@localhost") is False
+    assert is_email("user@localhost", require_tld=False) is True
+    assert is_email("user@[192.168.0.1]", allow_ip_literal=True) is True
     assert check_email("a..b@example.com") == EmailCheck(
         valid=False, reason="local-invalid", local=None, domain=None, normalized=None
     )

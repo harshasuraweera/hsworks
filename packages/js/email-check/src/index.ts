@@ -53,7 +53,8 @@ interface ResolvedOptions {
   stripPlusTag: boolean;
 }
 
-const ASCII_ATOM_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&'*+/=?^_`{|}~-";
+const ASCII_ATOM_CHARS =
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&'*+/=?^_`{|}~-";
 const ASCII_ATOM_TABLE = new Uint8Array(128);
 for (let i = 0; i < ASCII_ATOM_CHARS.length; i++) {
   ASCII_ATOM_TABLE[ASCII_ATOM_CHARS.charCodeAt(i)] = 1;
@@ -210,7 +211,7 @@ function punycodeAdapt(delta: number, numPoints: number, firstTime: boolean): nu
   let d = firstTime ? Math.floor(delta / PUNY_DAMP) : delta >> 1;
   d += Math.floor(d / numPoints);
   let k = 0;
-  while (d > (((PUNY_BASE - PUNY_TMIN) * PUNY_TMAX) >> 1)) {
+  while (d > ((PUNY_BASE - PUNY_TMIN) * PUNY_TMAX) >> 1) {
     d = Math.floor(d / (PUNY_BASE - PUNY_TMIN));
     k += PUNY_BASE;
   }
@@ -248,8 +249,7 @@ function punycodeEncode(codePoints: readonly number[]): string | null {
       } else if (cp === n) {
         let q = delta;
         for (let k = PUNY_BASE; ; k += PUNY_BASE) {
-          const t =
-            k <= bias ? PUNY_TMIN : k >= bias + PUNY_TMAX ? PUNY_TMAX : k - bias;
+          const t = k <= bias ? PUNY_TMIN : k >= bias + PUNY_TMAX ? PUNY_TMAX : k - bias;
           if (q < t) break;
           const digit = t + ((q - t) % (PUNY_BASE - t));
           output.push(punycodeDigit(digit));

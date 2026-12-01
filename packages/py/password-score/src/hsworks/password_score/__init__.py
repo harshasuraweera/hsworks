@@ -189,9 +189,9 @@ def _parse_user_entries(user_inputs: Sequence[str]) -> list[_DictEntry]:
 
 def _matches_at(arr: list[int], pos: int, target: tuple[int, ...]) -> bool:
     tlen = len(target)
-    if pos + tlen > len(arr):
+    if pos + tlen > len(arr) or arr[pos] != target[0]:
         return False
-    return all(arr[pos + k] == target[k] for k in range(tlen))
+    return tuple(arr[pos : pos + tlen]) == target
 
 
 def _find_best_dict_match(

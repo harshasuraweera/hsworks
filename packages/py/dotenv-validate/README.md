@@ -81,6 +81,8 @@ Validates `env` against `schema` in schema key order, collecting all issues inst
 | `max` | `float \| None` | `None` | Inclusive upper bound (`integer` / `number` only). |
 | `one_of` | `tuple[str, ...] \| None` | `None` | Allowed raw values (`string` only, case-sensitive). |
 
+The result is a frozen dataclass `EnvResult(ok: bool, values: dict[str, str | int | float | bool], errors: tuple[EnvIssue, ...])`, where `ok` is `True` when `errors` is empty and each frozen `EnvIssue(key: str, code: str, message: str)` has `code` in `{"missing", "invalid_type", "out_of_range", "not_allowed"}`. There is at most one issue per key, in schema order. Messages are `<KEY> is required`, `<KEY> must be an integer` (or `a number`, `a boolean`), `<KEY> is out of range` and `<KEY> must be one of: a, b`. Invalid values are returned in `errors`, never raised.
+
 Raises:
 
 - `TypeError` if `env` or `schema` is not a `Mapping`, a rule or its fields have invalid types, or an `env` value for a schema key is neither `str` nor `None`.

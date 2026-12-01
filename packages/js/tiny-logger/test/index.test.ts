@@ -18,9 +18,7 @@ describe('tiny-logger shared vectors', () => {
     const lines: string[] = [];
     const log = createLogger({ clock: () => CLOCK_MS, write: (l) => lines.push(l) });
     log.info('hello');
-    expect(lines).toEqual([
-      '{"time":"2023-11-14T22:13:20.000Z","level":"info","msg":"hello"}',
-    ]);
+    expect(lines).toEqual(['{"time":"2023-11-14T22:13:20.000Z","level":"info","msg":"hello"}']);
   });
 
   it('vector 2: name app, base fields {a:1}, info("hi",{b:"x"})', () => {
@@ -52,9 +50,7 @@ describe('tiny-logger shared vectors', () => {
       write: (l) => lines.push(l),
     });
     log.trace('t');
-    expect(lines).toEqual([
-      '{"time":"2023-11-14T22:13:20.000Z","level":"trace","msg":"t"}',
-    ]);
+    expect(lines).toEqual(['{"time":"2023-11-14T22:13:20.000Z","level":"trace","msg":"t"}']);
   });
 
   it('vector 5: level silent drops fatal("x")', () => {
@@ -75,27 +71,21 @@ describe('tiny-logger shared vectors', () => {
       write: (l) => lines.push(l),
     });
     log.info('m');
-    expect(lines).toEqual([
-      '{"time":"2023-11-14T22:13:20.123Z","level":"info","msg":"m"}',
-    ]);
+    expect(lines).toEqual(['{"time":"2023-11-14T22:13:20.123Z","level":"info","msg":"m"}']);
   });
 
   it('vector 7: escapes quotes and newline', () => {
     const lines: string[] = [];
     const log = createLogger({ clock: () => CLOCK_MS, write: (l) => lines.push(l) });
     log.info('a"b\n');
-    expect(lines).toEqual([
-      '{"time":"2023-11-14T22:13:20.000Z","level":"info","msg":"a\\"b\\n"}',
-    ]);
+    expect(lines).toEqual(['{"time":"2023-11-14T22:13:20.000Z","level":"info","msg":"a\\"b\\n"}']);
   });
 
   it('vector 8: writes non-ASCII and astral characters raw', () => {
     const lines: string[] = [];
     const log = createLogger({ clock: () => CLOCK_MS, write: (l) => lines.push(l) });
     log.info('é😀');
-    expect(lines).toEqual([
-      '{"time":"2023-11-14T22:13:20.000Z","level":"info","msg":"é😀"}',
-    ]);
+    expect(lines).toEqual(['{"time":"2023-11-14T22:13:20.000Z","level":"info","msg":"é😀"}']);
   });
 
   it('vector 9: encodes Error as {name, message} without stack', () => {
@@ -255,11 +245,7 @@ describe('README examples and core behaviour', () => {
     log.error('5');
     log.fatal('6');
 
-    expect(lines).toEqual([
-      '22:13:20.000 WARN  4',
-      '22:13:20.000 ERROR 5',
-      '22:13:20.000 FATAL 6',
-    ]);
+    expect(lines).toEqual(['22:13:20.000 WARN  4', '22:13:20.000 ERROR 5', '22:13:20.000 FATAL 6']);
   });
 
   it('uses default write to process.stdout.write with trailing newline', () => {
@@ -282,9 +268,7 @@ describe('README examples and core behaviour', () => {
       const lines: string[] = [];
       const log = createLogger({ write: (l) => lines.push(l) });
       log.info('now');
-      expect(lines).toEqual([
-        '{"time":"2023-11-14T22:13:20.000Z","level":"info","msg":"now"}',
-      ]);
+      expect(lines).toEqual(['{"time":"2023-11-14T22:13:20.000Z","level":"info","msg":"now"}']);
     } finally {
       spy.mockRestore();
     }

@@ -18,7 +18,7 @@ describe('tiny-logger adversarial tests', () => {
     log.info('frac');
     current = MAX_CLOCK_MS;
     log.info('max');
-    current = MAX_CLOCK_MS + 0.999;
+    current = MAX_CLOCK_MS + 0.5;
     log.info('max-frac');
 
     expect(lines).toEqual([
@@ -332,7 +332,9 @@ describe('tiny-logger adversarial tests', () => {
     const elapsedMs = performance.now() - start;
 
     expect(lines).toHaveLength(2);
-    expect(lines[0]?.startsWith(`22:13:20.000 INFO  ${'a'.repeat(50_000)} k_0=0`)).toBe(true);
+    expect(
+      lines[0]?.startsWith(`22:13:20.000 INFO  ${'a'.repeat(50_000)}${' '.repeat(50_000)} k_0=0`),
+    ).toBe(true);
     expect(elapsedMs).toBeLessThan(2000);
   });
 
@@ -375,9 +377,9 @@ describe('tiny-logger adversarial tests', () => {
     expect(() => createLogger({ fields: [] as unknown as Record<string, unknown> })).toThrow(
       TypeError,
     );
-    expect(() =>
-      createLogger({ fields: new Map() as unknown as Record<string, unknown> }),
-    ).toThrow(TypeError);
+    expect(() => createLogger({ fields: new Map() as unknown as Record<string, unknown> })).toThrow(
+      TypeError,
+    );
 
     expect(() => createLogger({ redact: null as unknown as string[] })).toThrow(TypeError);
     expect(() => createLogger({ redact: 'pw' as unknown as string[] })).toThrow(TypeError);
