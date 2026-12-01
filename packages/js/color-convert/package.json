@@ -1,6 +1,6 @@
 {
   "name": "@hsworks/color-convert",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Convert sRGB colours between hex, RGB, HSL and HSV with fully specified integer rounding.",
   "license": "MIT",
   "author": "hsworks",
@@ -12,8 +12,14 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   },
   "files": ["dist", "README.md", "LICENSE"],
@@ -29,6 +35,11 @@
   },
   "homepage": "https://hsworks.harshasuraweera.com/#color-convert",
   "bugs": "https://github.com/harshasuraweera/hsworks/issues",
-  "publishConfig": { "access": "public", "provenance": true },
-  "engines": { "node": ">=18" }
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }
