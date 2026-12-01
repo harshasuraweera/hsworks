@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.9"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -11,29 +11,43 @@ resolution-markers = [
 
 [manifest]
 members = [
+    "hsworks-args-lite",
     "hsworks-business-days",
     "hsworks-case-convert",
     "hsworks-checksum-ids",
     "hsworks-chunkify",
+    "hsworks-circuit-breaker",
+    "hsworks-color-convert",
     "hsworks-cron-next",
+    "hsworks-debounce-throttle",
     "hsworks-dedupe-by",
     "hsworks-deep-merge",
     "hsworks-dotenv-validate",
     "hsworks-email-check",
     "hsworks-env-config",
+    "hsworks-filesize",
     "hsworks-flatten-keys",
     "hsworks-fuzzy-score",
+    "hsworks-glob-match",
     "hsworks-group-by-multi",
     "hsworks-humanize-duration",
     "hsworks-id-gen",
+    "hsworks-lru-lite",
     "hsworks-mask-sensitive",
+    "hsworks-md-table",
+    "hsworks-memo-ttl",
+    "hsworks-money-format",
     "hsworks-object-diff",
     "hsworks-parse-duration",
     "hsworks-password-score",
     "hsworks-path-access",
     "hsworks-pluralize",
+    "hsworks-progress-bar",
+    "hsworks-promise-pool",
+    "hsworks-rate-limit",
     "hsworks-reading-time",
     "hsworks-relative-time",
+    "hsworks-retry-backoff",
     "hsworks-safe-json",
     "hsworks-schema-lite",
     "hsworks-semver-compare",
@@ -46,6 +60,7 @@ members = [
     "hsworks-tiny-logger",
     "hsworks-tz-offset",
     "hsworks-url-normalize",
+    "hsworks-with-timeout",
 ]
 
 [manifest.dependency-groups]
@@ -994,6 +1009,11 @@ wheels = [
 ]
 
 [[package]]
+name = "hsworks-args-lite"
+version = "0.1.0"
+source = { editable = "packages/py/args-lite" }
+
+[[package]]
 name = "hsworks-business-days"
 version = "0.1.0"
 source = { editable = "packages/py/business-days" }
@@ -1014,9 +1034,24 @@ version = "0.1.0"
 source = { editable = "packages/py/chunkify" }
 
 [[package]]
+name = "hsworks-circuit-breaker"
+version = "0.1.0"
+source = { editable = "packages/py/circuit-breaker" }
+
+[[package]]
+name = "hsworks-color-convert"
+version = "0.1.0"
+source = { editable = "packages/py/color-convert" }
+
+[[package]]
 name = "hsworks-cron-next"
 version = "0.1.0"
 source = { editable = "packages/py/cron-next" }
+
+[[package]]
+name = "hsworks-debounce-throttle"
+version = "0.1.0"
+source = { editable = "packages/py/debounce-throttle" }
 
 [[package]]
 name = "hsworks-dedupe-by"
@@ -1044,6 +1079,11 @@ version = "0.1.0"
 source = { editable = "packages/py/env-config" }
 
 [[package]]
+name = "hsworks-filesize"
+version = "0.1.0"
+source = { editable = "packages/py/filesize" }
+
+[[package]]
 name = "hsworks-flatten-keys"
 version = "0.1.0"
 source = { editable = "packages/py/flatten-keys" }
@@ -1052,6 +1092,11 @@ source = { editable = "packages/py/flatten-keys" }
 name = "hsworks-fuzzy-score"
 version = "0.1.0"
 source = { editable = "packages/py/fuzzy-score" }
+
+[[package]]
+name = "hsworks-glob-match"
+version = "0.1.0"
+source = { editable = "packages/py/glob-match" }
 
 [[package]]
 name = "hsworks-group-by-multi"
@@ -1069,9 +1114,29 @@ version = "0.1.0"
 source = { editable = "packages/py/id-gen" }
 
 [[package]]
+name = "hsworks-lru-lite"
+version = "0.1.0"
+source = { editable = "packages/py/lru-lite" }
+
+[[package]]
 name = "hsworks-mask-sensitive"
 version = "0.1.0"
 source = { editable = "packages/py/mask-sensitive" }
+
+[[package]]
+name = "hsworks-md-table"
+version = "0.1.0"
+source = { editable = "packages/py/md-table" }
+
+[[package]]
+name = "hsworks-memo-ttl"
+version = "0.1.0"
+source = { editable = "packages/py/memo-ttl" }
+
+[[package]]
+name = "hsworks-money-format"
+version = "0.1.0"
+source = { editable = "packages/py/money-format" }
 
 [[package]]
 name = "hsworks-object-diff"
@@ -1099,6 +1164,21 @@ version = "0.1.0"
 source = { editable = "packages/py/pluralize" }
 
 [[package]]
+name = "hsworks-progress-bar"
+version = "0.1.0"
+source = { editable = "packages/py/progress-bar" }
+
+[[package]]
+name = "hsworks-promise-pool"
+version = "0.1.0"
+source = { editable = "packages/py/promise-pool" }
+
+[[package]]
+name = "hsworks-rate-limit"
+version = "0.1.0"
+source = { editable = "packages/py/rate-limit" }
+
+[[package]]
 name = "hsworks-reading-time"
 version = "0.1.0"
 source = { editable = "packages/py/reading-time" }
@@ -1107,6 +1187,11 @@ source = { editable = "packages/py/reading-time" }
 name = "hsworks-relative-time"
 version = "0.1.0"
 source = { editable = "packages/py/relative-time" }
+
+[[package]]
+name = "hsworks-retry-backoff"
+version = "0.1.0"
+source = { editable = "packages/py/retry-backoff" }
 
 [[package]]
 name = "hsworks-safe-json"
@@ -1167,6 +1252,11 @@ source = { editable = "packages/py/tz-offset" }
 name = "hsworks-url-normalize"
 version = "0.1.0"
 source = { editable = "packages/py/url-normalize" }
+
+[[package]]
+name = "hsworks-with-timeout"
+version = "0.1.0"
+source = { editable = "packages/py/with-timeout" }
 
 [[package]]
 name = "id"

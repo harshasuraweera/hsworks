@@ -4,7 +4,7 @@ This folder holds the specification for every library in `registry.json` that ha
 
 ## State of the project
 
-- Built and tested: 16 libraries, in both JavaScript and Python (see `packages/js` and `packages/py`). Their status in `registry.json` is `implemented`.
+- Built and tested: all 50 libraries, in both JavaScript and Python (see `packages/js` and `packages/py`). Their status in `registry.json` is `implemented`.
 - Specified, not built: every library with a spec here. Its status in `registry.json` is `idea`.
 - Published: none yet (see "Releasing" in the root `README.md`).
 

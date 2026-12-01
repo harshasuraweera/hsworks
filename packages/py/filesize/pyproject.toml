@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hsworks-filesize"
+version = "0.1.0"
+description = "Format and parse byte sizes in SI and IEC units."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "hsworks" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["filesize", "bytes", "format", "parse", "human-readable", "iec", "si"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://hsworks.harshasuraweera.com/#filesize"
+Source = "https://github.com/harshasuraweera/hsworks/tree/main/packages/py/filesize"
+Issues = "https://github.com/harshasuraweera/hsworks/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hsworks"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE"]
