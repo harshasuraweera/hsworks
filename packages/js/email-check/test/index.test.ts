@@ -1,7 +1,13 @@
 // Shared spec test vectors and README examples.
 // Mirrored in packages/py/email-check/tests/test_email_check.py.
 import { describe, expect, it } from 'vitest';
-import { type EmailOptions, type EmailReason, checkEmail, isEmail, normalizeEmail } from '../src/index';
+import {
+  type EmailOptions,
+  type EmailReason,
+  checkEmail,
+  isEmail,
+  normalizeEmail,
+} from '../src/index';
 
 interface Vector {
   input: string;
@@ -144,6 +150,8 @@ describe('email-check spec vectors', () => {
   it('README examples', () => {
     expect(isEmail('user@example.com')).toBe(true);
     expect(isEmail('user@localhost')).toBe(false);
+    expect(isEmail('user@localhost', { requireTld: false })).toBe(true);
+    expect(isEmail('user@[192.168.0.1]', { allowIpLiteral: true })).toBe(true);
     expect(checkEmail('a..b@example.com')).toEqual({
       valid: false,
       reason: 'local-invalid',
@@ -164,9 +172,9 @@ describe('email-check spec vectors', () => {
     expect(() => checkEmail('a@b.com', null as unknown as EmailOptions)).toThrow(TypeError);
     expect(() => checkEmail('a@b.com', [] as unknown as EmailOptions)).toThrow(TypeError);
     expect(() => checkEmail('a@b.com', 'bad' as unknown as EmailOptions)).toThrow(TypeError);
-    expect(() =>
-      checkEmail('a@b.com', { allowUnicodeLocal: null as unknown as boolean }),
-    ).toThrow(TypeError);
+    expect(() => checkEmail('a@b.com', { allowUnicodeLocal: null as unknown as boolean })).toThrow(
+      TypeError,
+    );
     expect(() => checkEmail('a@b.com', { requireTld: 1 as unknown as boolean })).toThrow(TypeError);
   });
 });

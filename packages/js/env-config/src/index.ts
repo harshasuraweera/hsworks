@@ -313,7 +313,9 @@ function parseDotenv(text: string): Record<string, string> {
         i++;
       }
       if (i < len && text[i] !== '\r' && text[i] !== '\n' && text[i] !== '#') {
-        throw new SyntaxError(`parseDotenv: unexpected characters after quoted value at line ${line}`);
+        throw new SyntaxError(
+          `parseDotenv: unexpected characters after quoted value at line ${line}`,
+        );
       }
       if (i < len && text[i] === '#') {
         while (i < len && text[i] !== '\r' && text[i] !== '\n') {
@@ -469,7 +471,12 @@ function validateField(key: string, rawField: unknown, prefix: string): Validate
     max = rawField.max;
   }
 
-  if ((min !== undefined || max !== undefined) && type !== 'integer' && type !== 'number' && type !== 'list') {
+  if (
+    (min !== undefined || max !== undefined) &&
+    type !== 'integer' &&
+    type !== 'number' &&
+    type !== 'list'
+  ) {
     throw new RangeError(`loadConfig: min/max is not supported for type "${type}" on "${key}"`);
   }
   if (min !== undefined && max !== undefined && min > max) {
@@ -478,7 +485,10 @@ function validateField(key: string, rawField: unknown, prefix: string): Validate
 
   let oneOf: readonly string[] | undefined;
   if (rawField.oneOf !== undefined) {
-    if (!Array.isArray(rawField.oneOf) || !rawField.oneOf.every((item) => typeof item === 'string')) {
+    if (
+      !Array.isArray(rawField.oneOf) ||
+      !rawField.oneOf.every((item) => typeof item === 'string')
+    ) {
       throw new TypeError(`loadConfig: field "${key}".oneOf must be an array of strings`);
     }
     if (type !== 'string' && type !== 'list') {
@@ -652,7 +662,7 @@ export function loadConfig<const S extends Readonly<Record<string, Field>>>(
     if (!isPlainRecord(options.env)) {
       throw new TypeError('loadConfig: options.env must be an object');
     }
-    envObj = options.env;
+    envObj = options.env as Readonly<Record<string, string | undefined>>;
   } else {
     envObj = typeof process !== 'undefined' && process.env ? process.env : {};
   }
@@ -692,9 +702,7 @@ export function loadConfig<const S extends Readonly<Record<string, Field>>>(
       const envVal = envObj[field.envName];
       if (envVal !== undefined) {
         if (typeof envVal !== 'string') {
-          throw new TypeError(
-            `loadConfig: env["${field.envName}"] must be a string or undefined`,
-          );
+          throw new TypeError(`loadConfig: env["${field.envName}"] must be a string or undefined`);
         }
         raw = envVal;
       } else if (dotenvMap !== undefined && field.envName in dotenvMap) {
@@ -707,7 +715,9 @@ export function loadConfig<const S extends Readonly<Record<string, Field>>>(
     if (raw === undefined || (raw === '' && !field.allowEmpty)) {
       if (field.hasDefault) {
         result[field.key] =
-          field.type === 'list' ? [...(field.defaultValue as readonly string[])] : field.defaultValue;
+          field.type === 'list'
+            ? [...(field.defaultValue as readonly string[])]
+            : field.defaultValue;
       } else if (field.optional) {
         result[field.key] = undefined;
       } else {

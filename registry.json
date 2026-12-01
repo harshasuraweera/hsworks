@@ -275,7 +275,7 @@
         "js",
         "py"
       ],
-      "status": "scaffolded"
+      "status": "implemented"
     },
     {
       "name": "url-normalize",
@@ -285,7 +285,7 @@
         "js",
         "py"
       ],
-      "status": "scaffolded"
+      "status": "implemented"
     },
     {
       "name": "semver-compare",
@@ -325,7 +325,7 @@
         "js",
         "py"
       ],
-      "status": "scaffolded"
+      "status": "implemented"
     },
     {
       "name": "retry-backoff",
@@ -415,7 +415,7 @@
         "js",
         "py"
       ],
-      "status": "scaffolded"
+      "status": "implemented"
     },
     {
       "name": "dotenv-validate",
@@ -425,7 +425,7 @@
         "js",
         "py"
       ],
-      "status": "scaffolded"
+      "status": "implemented"
     },
     {
       "name": "tiny-logger",
@@ -435,7 +435,7 @@
         "js",
         "py"
       ],
-      "status": "scaffolded"
+      "status": "implemented"
     },
     {
       "name": "args-lite",

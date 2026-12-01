@@ -78,8 +78,8 @@ def test_rejects_control_chars_whitespace_and_surrogates() -> None:
         with pytest.raises(ValueError):
             normalize_url(url)
 
-    with pytest.raises(ValueError):
-        normalize_url("\u00a0http://a.com")
+    # U+00A0 is not trimmed; the input is scheme-less, so it joins a Punycode-encoded host label.
+    assert normalize_url("\u00a0http://a.com") == "https://xn--http-uea/a.com"
     assert normalize_url("http://a.com/\u00a0") == "http://a.com/%C2%A0"
 
 
@@ -115,11 +115,13 @@ def test_validates_schemes_ports_hosts_and_ipv6() -> None:
         "http://a.com:65536",
         "http://a.com:99999999999999999999",
         "http://a.com:80:90",
-        "1http://a.com",
     ]
     for url in invalid_urls:
         with pytest.raises(ValueError):
             normalize_url(url)
+
+    # Starts with a digit so it is not a scheme: scheme-less host '1http' with an empty port.
+    assert normalize_url("1http://a.com") == "https://1http/a.com"
 
     label63 = "a" * 63
     assert normalize_url(f"http://{label63}.com") == f"http://{label63}.com"

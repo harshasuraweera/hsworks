@@ -59,8 +59,7 @@ def test_vector_aggregated_errors() -> None:
         )
     err = exc_info.value
     assert (
-        str(err)
-        == "load_config: invalid configuration: P is out of range; M must be one of: a, b"
+        str(err) == "load_config: invalid configuration: P is out of range; M must be one of: a, b"
     )
     assert err.issues == (
         ConfigIssue(env="P", code="out_of_range", message="P is out of range"),
@@ -229,9 +228,7 @@ def test_name_conversions_and_order() -> None:
 
 def test_allow_empty_and_list_constraints() -> None:
     assert dict(load_config({"a": Field(allow_empty=True)}, env={"A": ""})) == {"a": ""}
-    assert dict(load_config({"a": Field(default="fallback")}, env={"A": ""})) == {
-        "a": "fallback"
-    }
+    assert dict(load_config({"a": Field(default="fallback")}, env={"A": ""})) == {"a": "fallback"}
     assert dict(load_config({"items": Field(type="list")}, env={"ITEMS": " , "})) == {"items": []}
     assert dict(
         load_config(

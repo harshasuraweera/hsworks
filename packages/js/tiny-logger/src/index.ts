@@ -88,7 +88,11 @@ function isOmittedPropertyValue(value: unknown): boolean {
 }
 
 function defaultWrite(line: string): void {
-  if (typeof process !== 'undefined' && process.stdout && typeof process.stdout.write === 'function') {
+  if (
+    typeof process !== 'undefined' &&
+    process.stdout &&
+    typeof process.stdout.write === 'function'
+  ) {
     process.stdout.write(`${line}\n`);
   } else {
     console.log(line);
@@ -262,9 +266,7 @@ function buildLogger(config: LoggerConfig): Logger {
     const floored = Math.floor(rawTime);
     const ms = floored === 0 ? 0 : floored;
     if (ms < 0 || ms > MAX_TIMESTAMP_MS) {
-      throw new RangeError(
-        `clock timestamp ${ms} is out of range [0, ${MAX_TIMESTAMP_MS}]`,
-      );
+      throw new RangeError(`clock timestamp ${ms} is out of range [0, ${MAX_TIMESTAMP_MS}]`);
     }
 
     const iso = new Date(ms).toISOString();
@@ -280,10 +282,7 @@ function buildLogger(config: LoggerConfig): Logger {
 
     let line: string;
     if (format === 'json') {
-      const parts: string[] = [
-        `"time":${JSON.stringify(iso)}`,
-        `"level":${JSON.stringify(level)}`,
-      ];
+      const parts: string[] = [`"time":${JSON.stringify(iso)}`, `"level":${JSON.stringify(level)}`];
       if (name !== undefined) {
         parts.push(`"name":${JSON.stringify(name)}`);
       }
@@ -408,7 +407,9 @@ export function createLogger(options?: LoggerOptions): Logger {
     for (let i = 0; i < redactOpt.length; i++) {
       const entry: unknown = redactOpt[i];
       if (typeof entry !== 'string') {
-        throw new TypeError(`redact entry at index ${i} must be a string, got ${describeType(entry)}`);
+        throw new TypeError(
+          `redact entry at index ${i} must be a string, got ${describeType(entry)}`,
+        );
       }
       redactSet.add(entry);
     }

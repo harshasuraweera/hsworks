@@ -3,7 +3,6 @@ from __future__ import annotations
 import time
 from datetime import date, datetime, timedelta, timezone, tzinfo
 from typing import Any
-from zoneinfo import ZoneInfo
 
 import pytest
 from hsworks.relative_time import relative_time
@@ -132,9 +131,9 @@ def test_datetime_microseconds_offsets_and_dst() -> None:
     assert relative_time(c, now=b) == "in 1s"
 
     # DST spring-forward day in America/New_York is 23 elapsed hours
-    ny = ZoneInfo("America/New_York")
-    before_dst = datetime(2024, 3, 10, 0, 0, 0, tzinfo=ny)
-    after_dst = datetime(2024, 3, 11, 0, 0, 0, tzinfo=ny)
+    est = timezone(timedelta(hours=-5))
+    before_dst = datetime(2024, 3, 10, 0, 0, 0, tzinfo=est)
+    after_dst = datetime(2024, 3, 11, 0, 0, 0, tzinfo=edt)
     assert relative_time(after_dst, now=before_dst) == "in 23h"
 
 
