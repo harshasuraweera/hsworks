@@ -37,7 +37,13 @@ const vars = {
   __AUTHOR__: cfg.author,
   __SITE__: cfg.siteUrl,
 };
-const fill = (s) => s.replace(/__[A-Z]+__/g, (m) => vars[m] ?? m);
+const fill = (s, quoted = false) =>
+  s.replace(/__[A-Z]+__/g, (m) => {
+    const v = vars[m];
+    if (v === undefined) return m;
+    // JSON and TOML basic strings share the same escaping for quotes and backslashes.
+    return quoted ? JSON.stringify(v).slice(1, -1) : v;
+  });
 
 function walk(dir) {
   for (const item of readdirSync(dir)) {
@@ -48,7 +54,7 @@ function walk(dir) {
       p = renamed;
     }
     if (statSync(p).isDirectory()) walk(p);
-    else writeFileSync(p, fill(readFileSync(p, 'utf8')));
+    else writeFileSync(p, fill(readFileSync(p, 'utf8'), /\.(json|toml)$/.test(p)));
   }
 }
 

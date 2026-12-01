@@ -11,7 +11,12 @@ resolution-markers = [
 
 [manifest]
 members = [
+    "hsworks-case-convert",
+    "hsworks-deep-merge",
+    "hsworks-humanize-duration",
     "hsworks-slugify",
+    "hsworks-smart-truncate",
+    "hsworks-strip-ansi",
 ]
 
 [manifest.dependency-groups]
@@ -960,9 +965,34 @@ wheels = [
 ]
 
 [[package]]
+name = "hsworks-case-convert"
+version = "0.1.0"
+source = { editable = "packages/py/case-convert" }
+
+[[package]]
+name = "hsworks-deep-merge"
+version = "0.1.0"
+source = { editable = "packages/py/deep-merge" }
+
+[[package]]
+name = "hsworks-humanize-duration"
+version = "0.1.0"
+source = { editable = "packages/py/humanize-duration" }
+
+[[package]]
 name = "hsworks-slugify"
 version = "0.1.0"
 source = { editable = "packages/py/slugify" }
+
+[[package]]
+name = "hsworks-smart-truncate"
+version = "0.1.0"
+source = { editable = "packages/py/smart-truncate" }
+
+[[package]]
+name = "hsworks-strip-ansi"
+version = "0.1.0"
+source = { editable = "packages/py/strip-ansi" }
 
 [[package]]
 name = "id"
