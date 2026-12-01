@@ -11,6 +11,7 @@ jobs:
   npm:
     if: vars.RELEASE_ENABLED == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 350   # controlled publishing waits between packages and backs off on HTTP 429
     permissions:
       contents: write        # changesets pushes the version branch
       pull-requests: write   # and opens the "Version Packages" PR
@@ -33,6 +34,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
           # Only needed for a package's very first publish, before its trusted publisher exists.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # scripts/publish-npm.mjs: one package at a time, skips versions already on npm,
+          # retries HTTP 429 with exponential backoff. Provenance stays on.
+          PUBLISH_DELAY_MS: "45000"
+          BACKOFF_BASE_MS: "60000"
+          BACKOFF_MAX_MS: "900000"
+          MAX_RETRIES: "6"
 
   pypi:
     if: vars.RELEASE_ENABLED == 'true'
@@ -54,5 +61,16 @@ jobs:
           for name in $(echo "$pending" | python3 -c 'import json,sys; print(" ".join(json.load(sys.stdin)))'); do
             rm -rf dist
             uv build --package "$name" --out-dir dist
-            uv publish --trusted-publishing always dist/*
+            # Retry with exponential backoff (30s, 60s, 120s, ...) when PyPI rate limits (HTTP 429).
+            attempt=0
+            until uv publish --trusted-publishing always dist/* 2> publish.err; do
+              cat publish.err
+              attempt=$((attempt + 1))
+              if grep -q "429" publish.err && [ "$attempt" -le 5 ]; then
+                sleep $((30 * 2 ** (attempt - 1)))
+              else
+                exit 1
+              fi
+            done
+            sleep 20   # spacing between package uploads
           done
