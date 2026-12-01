@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "description": "Convert any string into a URL-safe slug with Unicode transliteration.",
   "license": "MIT",
-  "author": "hsuraweera",
+  "author": "hsworks",
   "keywords": ["slug", "slugify", "url", "permalink", "transliterate"],
   "type": "module",
   "sideEffects": false,

@@ -11,7 +11,7 @@
     "githubRepo": "hsworks",
     "npmScope": "@hsworks",
     "pypiPrefix": "hsworks-",
-    "author": "hsuraweera",
+    "author": "hsworks",
     "siteUrl": "https://hsworks.harshasuraweera.com"
   },
   "scripts": {
