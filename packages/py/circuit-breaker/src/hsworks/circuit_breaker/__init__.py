@@ -37,7 +37,8 @@ class CircuitOpenError(Exception):
 def _number(name: str, value: Any) -> int | float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise TypeError(f"{name} must be a number")
-    return value
+    number: int | float = value
+    return number
 
 
 def _int_option(name: str, value: Any) -> int:
