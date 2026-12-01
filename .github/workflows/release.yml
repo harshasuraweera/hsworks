@@ -30,7 +30,7 @@ jobs:
           title: "chore: version packages"
           commit: "chore: version packages"
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
           # Only needed for a package's very first publish, before its trusted publisher exists.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
