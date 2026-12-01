@@ -23,7 +23,8 @@
     "format": "biome format --write packages/js",
     "changeset": "changeset",
     "version-packages": "changeset version && biome format --write packages/js",
-    "release": "npm run build && changeset publish",
+    "release": "npm run build && node scripts/publish-npm.mjs",
+    "test:scripts": "node --test scripts/publish-npm.test.mjs",
     "site:build": "node scripts/build-site.mjs",
     "site:dev": "npm run site:build && npx -y wrangler@4.169.1 dev",
     "site:deploy": "npm run site:build && npx -y wrangler@4.169.1 deploy"
