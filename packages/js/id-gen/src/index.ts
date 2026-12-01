@@ -40,8 +40,62 @@ function defaultNow(): number {
   return Date.now();
 }
 
+interface CryptoLike {
+  getRandomValues(array: Uint8Array): Uint8Array;
+}
+
+interface NodeLike {
+  versions?: { node?: string };
+  getBuiltinModule?: (id: string) => { webcrypto?: CryptoLike } | undefined;
+}
+
+declare const module: { require?: (id: string) => unknown } | undefined;
+
+let nodeCrypto: CryptoLike | undefined;
+let nodeCryptoRequested = false;
+
+/**
+ * Resolve a CSPRNG when `globalThis.crypto` is missing (Node 18 without the global).
+ * Tries `process.getBuiltinModule` (Node 20.16+), then CommonJS `module.require`, and for
+ * Node 18 ESM starts a background `import('node:crypto')` that is ready after the first
+ * microtask turns (so only a call made synchronously during module evaluation can miss it).
+ */
+function resolveNodeCrypto(): CryptoLike | undefined {
+  const proc = (globalThis as { process?: NodeLike }).process;
+  if (proc === undefined || typeof proc.versions?.node !== 'string') return undefined;
+  if (nodeCrypto !== undefined) return nodeCrypto;
+  try {
+    if (typeof proc.getBuiltinModule === 'function') {
+      nodeCrypto = proc.getBuiltinModule('node:crypto')?.webcrypto;
+    } else if (typeof module !== 'undefined' && typeof module?.require === 'function') {
+      nodeCrypto = (module.require('node:crypto') as { webcrypto?: CryptoLike }).webcrypto;
+    }
+  } catch {
+    // fall through to the dynamic import below
+  }
+  if (nodeCrypto === undefined && !nodeCryptoRequested) {
+    nodeCryptoRequested = true;
+    const specifier = 'node:crypto';
+    import(/* @vite-ignore */ /* webpackIgnore: true */ specifier).then(
+      (m: { webcrypto?: CryptoLike }) => {
+        nodeCrypto = m.webcrypto;
+      },
+      () => undefined,
+    );
+  }
+  return nodeCrypto;
+}
+
+if (typeof globalThis.crypto?.getRandomValues !== 'function') {
+  // Start resolving early so Node 18 ESM is ready before the first call.
+  resolveNodeCrypto();
+}
+
 function defaultRandom(length: number): Uint8Array {
-  const cryptoObj = globalThis.crypto;
+  let cryptoObj: CryptoLike | undefined = globalThis.crypto;
+  if (cryptoObj === undefined || typeof cryptoObj.getRandomValues !== 'function') {
+    cryptoObj = resolveNodeCrypto();
+  }
   if (cryptoObj === undefined || typeof cryptoObj.getRandomValues !== 'function') {
     throw new Error('id-gen: crypto.getRandomValues is not available');
   }

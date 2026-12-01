@@ -249,12 +249,28 @@ describe('id-gen adversarial and edge cases', () => {
     expect(DEFAULT_ALPHABET.length).toBe(64);
   });
 
-  it('throws a clear error if crypto.getRandomValues is unavailable', () => {
+  it('falls back to node:crypto when globalThis.crypto is missing', () => {
     const originalCrypto = globalThis.crypto;
     Object.defineProperty(globalThis, 'crypto', { value: undefined, configurable: true });
     try {
+      expect(uuidV4()).toMatch(
+        /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+      );
+      expect(nanoid(10)).toHaveLength(10);
+    } finally {
+      Object.defineProperty(globalThis, 'crypto', { value: originalCrypto, configurable: true });
+    }
+  });
+
+  it('throws a clear error if no CSPRNG is available at all', () => {
+    const originalCrypto = globalThis.crypto;
+    const originalProcess = globalThis.process;
+    Object.defineProperty(globalThis, 'crypto', { value: undefined, configurable: true });
+    Object.defineProperty(globalThis, 'process', { value: undefined, configurable: true });
+    try {
       expect(() => uuidV4()).toThrow('crypto.getRandomValues is not available');
     } finally {
+      Object.defineProperty(globalThis, 'process', { value: originalProcess, configurable: true });
       Object.defineProperty(globalThis, 'crypto', { value: originalCrypto, configurable: true });
     }
   });
