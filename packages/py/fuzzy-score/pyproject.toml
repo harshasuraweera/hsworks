@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hsworks-fuzzy-score"
+version = "0.1.0"
+description = "Score and rank fuzzy matches of a query against candidate strings."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "hsworks" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["fuzzy", "fuzzy-search", "fuzzy-match", "fzf", "rank"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://hsworks.harshasuraweera.com/#fuzzy-score"
+Source = "https://github.com/harshasuraweera/hsworks/tree/main/packages/py/fuzzy-score"
+Issues = "https://github.com/harshasuraweera/hsworks/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hsworks"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE"]

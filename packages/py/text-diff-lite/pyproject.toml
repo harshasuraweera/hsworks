@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hsworks-text-diff-lite"
+version = "0.1.0"
+description = "Line and word diffs between two strings using Myers diff."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "hsworks" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["diff", "myers", "text-diff", "unified-diff", "patch"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://hsworks.harshasuraweera.com/#text-diff-lite"
+Source = "https://github.com/harshasuraweera/hsworks/tree/main/packages/py/text-diff-lite"
+Issues = "https://github.com/harshasuraweera/hsworks/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hsworks"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE"]

@@ -13,7 +13,10 @@ resolution-markers = [
 members = [
     "hsworks-case-convert",
     "hsworks-deep-merge",
+    "hsworks-flatten-keys",
+    "hsworks-fuzzy-score",
     "hsworks-humanize-duration",
+    "hsworks-mask-sensitive",
     "hsworks-parse-duration",
     "hsworks-path-access",
     "hsworks-pluralize",
@@ -22,6 +25,8 @@ members = [
     "hsworks-slugify",
     "hsworks-smart-truncate",
     "hsworks-strip-ansi",
+    "hsworks-template-mini",
+    "hsworks-text-diff-lite",
 ]
 
 [manifest.dependency-groups]
@@ -980,9 +985,24 @@ version = "0.1.0"
 source = { editable = "packages/py/deep-merge" }
 
 [[package]]
+name = "hsworks-flatten-keys"
+version = "0.1.0"
+source = { editable = "packages/py/flatten-keys" }
+
+[[package]]
+name = "hsworks-fuzzy-score"
+version = "0.1.0"
+source = { editable = "packages/py/fuzzy-score" }
+
+[[package]]
 name = "hsworks-humanize-duration"
 version = "0.1.0"
 source = { editable = "packages/py/humanize-duration" }
+
+[[package]]
+name = "hsworks-mask-sensitive"
+version = "0.1.0"
+source = { editable = "packages/py/mask-sensitive" }
 
 [[package]]
 name = "hsworks-parse-duration"
@@ -1023,6 +1043,16 @@ source = { editable = "packages/py/smart-truncate" }
 name = "hsworks-strip-ansi"
 version = "0.1.0"
 source = { editable = "packages/py/strip-ansi" }
+
+[[package]]
+name = "hsworks-template-mini"
+version = "0.1.0"
+source = { editable = "packages/py/template-mini" }
+
+[[package]]
+name = "hsworks-text-diff-lite"
+version = "0.1.0"
+source = { editable = "packages/py/text-diff-lite" }
 
 [[package]]
 name = "id"

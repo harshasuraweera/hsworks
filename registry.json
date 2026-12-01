@@ -65,7 +65,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "reading-time",
@@ -85,7 +85,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "fuzzy-score",
@@ -95,7 +95,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "mask-sensitive",
@@ -105,7 +105,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "deep-merge",
@@ -145,7 +145,7 @@
         "js",
         "py"
       ],
-      "status": "idea"
+      "status": "implemented"
     },
     {
       "name": "chunkify",

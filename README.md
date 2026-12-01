@@ -7,7 +7,7 @@ Small, focused, dependency-free libraries for JavaScript/TypeScript and Python, 
 | npm | `@hsworks/<name>` | `packages/js/<name>` |
 | PyPI | `hsworks-<name>` (import `hsworks.<name>`) | `packages/py/<name>` |
 
-See `registry.json` for the full list and the status of each library.
+See `registry.json` for the full list and the status of each library. Libraries that aren't built yet have full specifications in `specs/`; start with `specs/README.md`.
 
 ## Development
 
