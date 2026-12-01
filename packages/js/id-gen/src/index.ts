@@ -60,6 +60,7 @@ let nodeCryptoRequested = false;
  * Node 18 ESM starts a background `import('node:crypto')` that is ready after the first
  * microtask turns (so only a call made synchronously during module evaluation can miss it).
  */
+/* v8 ignore start -- @preserve: which branch runs depends on the Node version */
 function resolveNodeCrypto(): CryptoLike | undefined {
   const proc = (globalThis as { process?: NodeLike }).process;
   if (proc === undefined || typeof proc.versions?.node !== 'string') return undefined;
@@ -85,6 +86,7 @@ function resolveNodeCrypto(): CryptoLike | undefined {
   }
   return nodeCrypto;
 }
+/* v8 ignore stop -- @preserve */
 
 if (typeof globalThis.crypto?.getRandomValues !== 'function') {
   // Start resolving early so Node 18 ESM is ready before the first call.
