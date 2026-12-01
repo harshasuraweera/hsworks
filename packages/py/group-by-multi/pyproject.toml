@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hsworks-group-by-multi"
+version = "0.1.0"
+description = "Group records by one or more keys into nested maps."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "hsworks" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["group-by", "groupby", "count-by", "grouping", "aggregate"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://hsworks.harshasuraweera.com/#group-by-multi"
+Source = "https://github.com/harshasuraweera/hsworks/tree/main/packages/py/group-by-multi"
+Issues = "https://github.com/harshasuraweera/hsworks/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hsworks"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE"]

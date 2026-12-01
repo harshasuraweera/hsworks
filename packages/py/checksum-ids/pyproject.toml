@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hsworks-checksum-ids"
+version = "0.1.0"
+description = "Validate Luhn (card), IBAN and ISBN check digits."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "hsworks" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["checksum", "luhn", "iban", "isbn", "validation"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://hsworks.harshasuraweera.com/#checksum-ids"
+Source = "https://github.com/harshasuraweera/hsworks/tree/main/packages/py/checksum-ids"
+Issues = "https://github.com/harshasuraweera/hsworks/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hsworks"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE"]
