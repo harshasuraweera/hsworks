@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "__PREFIX____NAME__"
+version = "0.1.0"
+description = "__DESC__"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "__AUTHOR__" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = []
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/__OWNER__/__REPO__/tree/main/packages/py/__NAME__"
+Source = "https://github.com/__OWNER__/__REPO__/tree/main/packages/py/__NAME__"
+Issues = "https://github.com/__OWNER__/__REPO__/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hsuraweera"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE"]

@@ -1,0 +1,511 @@
+{
+  "statuses": [
+    "idea",
+    "scaffolded",
+    "implemented",
+    "reviewed",
+    "released"
+  ],
+  "libs": [
+    {
+      "name": "slugify",
+      "category": "text",
+      "description": "Convert any string into a URL-safe slug with Unicode transliteration.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "case-convert",
+      "category": "text",
+      "description": "Convert strings between camelCase, PascalCase, snake_case, kebab-case and more.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "smart-truncate",
+      "category": "text",
+      "description": "Truncate text at word boundaries with a configurable ellipsis.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "strip-ansi",
+      "category": "text",
+      "description": "Remove ANSI escape codes from terminal output.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "pluralize",
+      "category": "text",
+      "description": "Pluralize and singularize English words, with irregulars.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "text-diff-lite",
+      "category": "text",
+      "description": "Line and word diffs between two strings using Myers diff.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "reading-time",
+      "category": "text",
+      "description": "Estimate word count and reading time for text.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "template-mini",
+      "category": "text",
+      "description": "Tiny safe {{variable}} string templating with nested paths and defaults.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "fuzzy-score",
+      "category": "text",
+      "description": "Score and rank fuzzy matches of a query against candidate strings.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "mask-sensitive",
+      "category": "text",
+      "description": "Mask emails, card numbers, phone numbers and tokens in text.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "deep-merge",
+      "category": "data",
+      "description": "Deep merge objects with configurable array strategies.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "path-access",
+      "category": "data",
+      "description": "Get, set, has and delete nested values by dot/bracket path.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "object-diff",
+      "category": "data",
+      "description": "Compute structured differences between two objects.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "flatten-keys",
+      "category": "data",
+      "description": "Flatten nested objects to dotted keys and back.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "chunkify",
+      "category": "data",
+      "description": "Split sequences into chunks, windows and partitions.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "group-by-multi",
+      "category": "data",
+      "description": "Group records by one or more keys into nested maps.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "sort-by-keys",
+      "category": "data",
+      "description": "Stable multi-key sorting with per-key direction.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "dedupe-by",
+      "category": "data",
+      "description": "Remove duplicates by key function, keeping first or last.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "safe-json",
+      "category": "data",
+      "description": "Parse and stringify JSON safely: no throws, circular refs, BigInt.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "schema-lite",
+      "category": "data",
+      "description": "Minimal runtime schema validation with readable error paths.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "humanize-duration",
+      "category": "time",
+      "description": "Format milliseconds as human-readable durations like \"2h 5m\".",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "parse-duration",
+      "category": "time",
+      "description": "Parse strings like \"1h30m\" or \"2 days\" into milliseconds.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "relative-time",
+      "category": "time",
+      "description": "Format dates relative to now: \"3 days ago\", \"in 2 hours\".",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "business-days",
+      "category": "time",
+      "description": "Add and count business days with custom weekends and holidays.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "cron-next",
+      "category": "time",
+      "description": "Parse cron expressions and compute next and previous run times.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "tz-offset",
+      "category": "time",
+      "description": "Time zone offset helpers using the platform time zone database.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "email-check",
+      "category": "validation",
+      "description": "Practical email address syntax validation and normalization.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "url-normalize",
+      "category": "validation",
+      "description": "Normalize URLs for comparison: case, ports, slashes, query order.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "semver-compare",
+      "category": "validation",
+      "description": "Parse, compare and sort semantic version strings.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "checksum-ids",
+      "category": "validation",
+      "description": "Validate Luhn (card), IBAN and ISBN check digits.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "password-score",
+      "category": "validation",
+      "description": "Estimate password strength with actionable feedback.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "id-gen",
+      "category": "validation",
+      "description": "Generate UUID v4/v7, ULID and nanoid-style IDs.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "retry-backoff",
+      "category": "async",
+      "description": "Retry functions with exponential backoff and jitter.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "rate-limit",
+      "category": "async",
+      "description": "Token bucket and sliding window rate limiters.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "debounce-throttle",
+      "category": "async",
+      "description": "Debounce and throttle functions with leading/trailing options.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "with-timeout",
+      "category": "async",
+      "description": "Wrap async operations with a timeout and cancellation.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "circuit-breaker",
+      "category": "async",
+      "description": "Circuit breaker for unreliable calls with half-open probing.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "memo-ttl",
+      "category": "async",
+      "description": "Memoize functions with time-to-live expiry and max size.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "lru-lite",
+      "category": "async",
+      "description": "A small, fast least-recently-used cache.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "promise-pool",
+      "category": "async",
+      "description": "Run async tasks with a concurrency limit and ordered results.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "env-config",
+      "category": "dev",
+      "description": "Load typed configuration from environment variables with defaults.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "dotenv-validate",
+      "category": "dev",
+      "description": "Parse .env files and validate required keys.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "tiny-logger",
+      "category": "dev",
+      "description": "Leveled, structured logger with JSON and pretty output.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "args-lite",
+      "category": "dev",
+      "description": "Minimal command-line argument parser with flags and positionals.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "progress-bar",
+      "category": "dev",
+      "description": "Simple terminal progress bar with ETA.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "filesize",
+      "category": "dev",
+      "description": "Format and parse byte sizes in SI and IEC units.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "glob-match",
+      "category": "dev",
+      "description": "Match paths against glob patterns without touching the filesystem.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "color-convert",
+      "category": "dev",
+      "description": "Convert colors between hex, RGB, HSL and HSV.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "money-format",
+      "category": "dev",
+      "description": "Format and do exact arithmetic on money in minor units.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    },
+    {
+      "name": "md-table",
+      "category": "dev",
+      "description": "Generate aligned Markdown tables from rows of data.",
+      "langs": [
+        "js",
+        "py"
+      ],
+      "status": "idea"
+    }
+  ]
+}

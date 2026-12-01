@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency: release-${{ github.ref }}
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write        # changesets pushes the version branch
+      pull-requests: write   # and opens the "Version Packages" PR
+      id-token: write        # npm trusted publishing + provenance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - uses: changesets/action@v1
+        with:
+          publish: npm run release
+          version: npm run version-packages
+          title: "chore: version packages"
+          commit: "chore: version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Only needed for a package's very first publish, before its trusted publisher exists.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  pypi:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write        # PyPI trusted publishing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+      - name: Build and publish versions not yet on PyPI
+        shell: bash
+        run: |
+          pending=$(uv run --no-project python scripts/py-unpublished.py)
+          echo "Pending: $pending"
+          for name in $(echo "$pending" | python3 -c 'import json,sys; print(" ".join(json.load(sys.stdin)))'); do
+            rm -rf dist
+            uv build --package "$name" --out-dir dist
+            uv publish --trusted-publishing always dist/*
+          done

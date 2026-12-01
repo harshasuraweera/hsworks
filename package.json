@@ -1,0 +1,35 @@
+{
+  "name": "hsuraweera-libs",
+  "private": true,
+  "description": "Monorepo of small, dependency-free JavaScript/TypeScript and Python libraries.",
+  "license": "MIT",
+  "workspaces": ["packages/js/*"],
+  "libs": {
+    "githubOwner": "harshasuraweera",
+    "githubRepo": "libs",
+    "npmScope": "@hsuraweera",
+    "pypiPrefix": "hsuraweera-",
+    "author": "hsuraweera"
+  },
+  "scripts": {
+    "new": "node scripts/new-lib.mjs",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "biome check packages/js",
+    "format": "biome format --write packages/js",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "npm run build && changeset publish"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@changesets/cli": "^2.27.9",
+    "@types/node": "^22.9.0",
+    "@vitest/coverage-v8": "^2.1.5",
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.5"
+  },
+  "engines": { "node": ">=18" }
+}

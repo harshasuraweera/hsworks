@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  js:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
+
+  py:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --all-packages
+      - run: uv run ruff check packages/py
+      - run: uv run ruff format --check packages/py
+      - name: Type check and test each package
+        shell: bash
+        run: |
+          shopt -s nullglob
+          for dir in packages/py/*/; do
+            name=$(basename "$dir"); snake=${name//-/_}
+            echo "::group::$name"
+            uv run mypy "$dir/src"
+            uv run pytest "$dir" --cov="hsuraweera.$snake" --cov-fail-under=90
+            echo "::endgroup::"
+          done
