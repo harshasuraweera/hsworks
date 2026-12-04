@@ -3,58 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hsworks · small libraries for JavaScript and Python</title>
-<meta name="description" content="Small, focused, dependency-free libraries for JavaScript/TypeScript (npm @hsworks) and Python (PyPI hsworks-*).">
-<meta property="og:title" content="hsworks">
-<meta property="og:description" content="Small, focused, dependency-free libraries for JavaScript and Python.">
-<meta property="og:url" content="{{SITE_URL}}">
-<link rel="canonical" href="{{SITE_URL}}">
+<title>hsworks by {{DEV_NAME}} · AI &amp; Software Engineer in Sri Lanka · JS &amp; Python Libraries</title>
+<meta name="description" content="{{COUNT_TOTAL}} open-source, zero-dependency JavaScript and Python libraries by {{DEV_NAME}}, a full stack &amp; AI engineer in {{DEV_LOCATION}}, building web apps, AI features and serverless backends for teams worldwide.">
+<meta name="keywords" content="Harsha Suraweera, software engineer Sri Lanka, AI engineer Sri Lanka, full stack developer Sri Lanka, freelance developer Sri Lanka, hire AI engineer, hire full stack developer, remote software engineer, AI-native engineer, LLM integration developer, Next.js developer, AWS serverless developer, test automation consultant, Colombo software engineer, open-source JavaScript libraries, TypeScript utilities, Python libraries, zero-dependency npm packages">
+<meta name="author" content="{{DEV_NAME}}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="geo.region" content="LK">
+<meta name="geo.placename" content="{{DEV_LOCALITY}}">
+<meta name="theme-color" content="#2f5bd3">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="hsworks">
+<meta property="og:title" content="hsworks · open-source libraries by {{DEV_NAME}}, AI &amp; software engineer in Sri Lanka">
+<meta property="og:description" content="{{COUNT_TOTAL}} typed, zero-dependency libraries for JavaScript and Python. Built by {{DEV_NAME}}, {{DEV_TITLE}} in {{DEV_LOCATION}}. Available for projects worldwide.">
+<meta property="og:url" content="{{SITE_URL}}/">
+<meta property="og:image" content="{{DEV_IMAGE}}">
+<meta property="og:image:alt" content="{{DEV_NAME}}, {{DEV_TITLE}}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="hsworks by {{DEV_NAME}} · AI &amp; software engineer in Sri Lanka">
+<meta name="twitter:description" content="{{COUNT_TOTAL}} typed, zero-dependency libraries for JavaScript and Python, built by {{DEV_NAME}}.">
+<meta name="twitter:image" content="{{DEV_IMAGE}}">
+<link rel="canonical" href="{{SITE_URL}}/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="me" href="{{DEV_LINKEDIN}}">
+<link rel="me" href="{{DEV_GITHUB}}">
+<link rel="author" href="{{DEV_LINK:meta-author}}">
+<link rel="preconnect" href="https://harshasuraweera.com">
+<script type="application/ld+json">{{JSON_LD}}</script>
 <style>
 :root {
-  --bg: #fbfbfa; --surface: #ffffff; --text: #1b1d21; --muted: #5d6370; --border: #e4e5e8;
-  --accent: #2f5bd3; --accent-soft: #e9eefc; --code: #f3f4f6;
+  --bg: #fbfbfa; --surface: #ffffff; --text: #14161a; --muted: #5d6370; --border: #e4e5e8;
+  --accent: #2f5bd3; --accent-strong: #2449ad; --accent-soft: #e9eefc; --on-accent: #ffffff; --code: #f3f4f6;
   --ok: #17794a; --ok-soft: #e3f4ea; --wip: #9a5b00; --wip-soft: #fbf0dc; --plan: #5d6370; --plan-soft: #eef0f3;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.06);
+  --radius: 14px; --stick: 64px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111317; --surface: #181b20; --text: #e8eaee; --muted: #9aa1ad; --border: #2a2e35;
-    --accent: #7ea2ff; --accent-soft: #1d2740; --code: #20242b;
+    --bg: #0f1114; --surface: #171a1f; --text: #e8eaee; --muted: #9aa1ad; --border: #2a2e35;
+    --accent: #7ea2ff; --accent-strong: #a3bdff; --accent-soft: #1d2740; --on-accent: #0f1114; --code: #20242b;
     --ok: #5fd39a; --ok-soft: #15301f; --wip: #f0b65a; --wip-soft: #33270f; --plan: #9aa1ad; --plan-soft: #23272e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
   }
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--stick) + 16px); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--text); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.875rem; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
-header.top { border-bottom: 1px solid var(--border); }
-header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-.brand { font-weight: 700; font-size: 1.15rem; color: var(--text); letter-spacing: -0.01em; }
-.brand span { color: var(--accent); }
-nav a { color: var(--muted); margin-left: 20px; font-size: 0.95rem; }
-.hero { padding-top: 64px; padding-bottom: 40px; }
-.hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px; max-width: 18ch; }
-.hero p { color: var(--muted); font-size: 1.125rem; max-width: 60ch; margin: 0 0 28px; }
-.install { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; max-width: 720px; }
+h1, h2, h3 { letter-spacing: -0.02em; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 8px; z-index: 50; background: var(--surface); padding: 8px 12px; border-radius: 8px; }
+
+/* Sticky header + spotlight bar */
+header.top { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid transparent; transition: border-color 0.2s, box-shadow 0.2s; }
+@supports (backdrop-filter: blur(8px)) { header.top { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(180%) blur(12px); } }
+header.top.scrolled { border-bottom-color: var(--border); box-shadow: 0 4px 16px rgba(16, 24, 40, 0.05); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.brand .mark { width: 34px; height: 34px; flex: none; color: #2f5bd3; }
+.brand .name { display: flex; flex-direction: column; justify-content: center; line-height: 1.1; }
+.brand b { font-size: 1.15rem; letter-spacing: -0.02em; }
+.brand b span { color: var(--accent); }
+.brand small { color: var(--muted); font-size: 0.74rem; margin-top: 2px; }
+nav { display: flex; align-items: center; gap: 22px; }
+nav a { color: var(--muted); font-size: 0.93rem; }
+nav a:hover { color: var(--text); text-decoration: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 0.93rem; padding: 10px 16px; border-radius: 10px; border: 1px solid transparent; white-space: nowrap; transition: background 0.15s, transform 0.15s; }
+.btn:hover { background: var(--accent-strong); text-decoration: none; transform: translateY(-1px); }
+nav .btn { color: var(--on-accent); padding: 8px 14px; }
+.btn.ghost { background: transparent; color: var(--text); border-color: var(--border); }
+.btn.ghost:hover { background: var(--surface); }
+.spot { display: none; border-top: 1px solid var(--border); background: var(--accent-soft); }
+.spot.show { display: block; }
+.spot .wrap { display: flex; align-items: center; gap: 12px 16px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+.spot p { margin: 0; flex: 1 1 320px; font-size: 0.93rem; }
+.spot p strong { color: var(--accent); }
+.spot .btn { padding: 7px 12px; font-size: 0.85rem; }
+.spot #spot-mail { font-size: 0.88rem; font-weight: 600; }
+.spot .x { border: 0; background: transparent; color: var(--muted); font-size: 1.25rem; line-height: 1; cursor: pointer; padding: 4px 6px; }
+
+/* Hero */
+.hero { padding-top: 72px; padding-bottom: 48px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 5px 12px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px var(--ok-soft); }
+.hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.5rem); line-height: 1.05; margin: 18px 0 18px; max-width: 17ch; }
+.hero .lead { color: var(--muted); font-size: 1.15rem; max-width: 62ch; margin: 0 0 28px; }
+.install { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; max-width: 760px; }
 .cmd { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 10px 10px 14px; min-width: 0; }
-.cmd code { overflow-x: auto; white-space: nowrap; }
-.cmd .eco { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 8px; }
+.cmd code { overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.cmd code::-webkit-scrollbar { display: none; }
+.cmd .eco { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 8px; }
 .copy { flex: none; border: 1px solid var(--border); background: transparent; color: var(--muted); border-radius: 6px; font-size: 0.75rem; padding: 4px 8px; cursor: pointer; }
 .copy:hover { color: var(--text); }
-.stats { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 36px; }
-.stats div { font-size: 0.9rem; color: var(--muted); }
-.stats strong { display: block; font-size: 1.6rem; color: var(--text); }
-.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 24px 0 20px; }
-.controls input { flex: 1 1 240px; min-width: 0; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
+.soon-tag { flex: none; font-size: 0.7rem; font-weight: 600; color: var(--wip); background: var(--wip-soft); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+.cmd.soon code { color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.byline { display: flex; align-items: center; gap: 12px; margin-top: 28px; color: var(--muted); font-size: 0.93rem; }
+.byline img { width: 44px; height: 44px; flex: none; border-radius: 50%; object-fit: cover; border: 2px solid var(--surface); box-shadow: var(--shadow); }
+.byline a { font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--border); max-width: 760px; }
+.stats div { font-size: 0.88rem; color: var(--muted); }
+.stats strong { display: block; font-size: 1.8rem; color: var(--text); letter-spacing: -0.02em; line-height: 1.2; }
+
+/* Sections */
+section.block { padding: 56px 0; }
+.head { max-width: 680px; margin-bottom: 28px; }
+.head h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); line-height: 1.15; margin: 12px 0 10px; }
+.head p { color: var(--muted); margin: 0; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+.panel h3 { margin: 0 0 4px; font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
+.panel p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.logo { width: 28px; height: 28px; border-radius: 7px; display: inline-grid; place-items: center; font-size: 0.7rem; font-weight: 800; color: #fff; }
+.logo.npm { background: #cb3837; } .logo.py { background: #3776ab; } .logo.node { background: #3c873a; }
+.logo.sm { width: 18px; height: 18px; border-radius: 4px; font-size: 0.55rem; vertical-align: -3px; }
+.row.gap { margin-top: 18px; }
+.meter { height: 8px; border-radius: 999px; background: var(--code); overflow: hidden; margin: 14px 0 8px; }
+.meter i { display: block; height: 100%; border-radius: inherit; background: var(--ok); }
+.meter.soon i { background: var(--wip); }
+.row { display: flex; justify-content: space-between; gap: 12px; font-size: 0.88rem; color: var(--muted); }
+.row b { color: var(--text); }
+.row .ok { color: var(--ok); } .row .soon { color: var(--wip); }
+.vers { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 12px; }
+.ver { font: 600 0.8rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--ok-soft); color: var(--ok); border-radius: 6px; padding: 4px 8px; }
+.ver::before { content: "✓ "; }
+.quality { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 10px 24px; margin: 24px 0 0; padding: 0; list-style: none; }
+.quality li { display: flex; gap: 10px; color: var(--muted); font-size: 0.93rem; }
+.quality li::before { content: "✓"; color: var(--ok); font-weight: 700; }
+.quality b { color: var(--text); font-weight: 600; }
+.ci { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; font-size: 0.88rem; color: var(--muted); }
+.ci img { height: 20px; }
+
+/* Catalogue */
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 20px; }
+.controls input { flex: 1 1 240px; min-width: 0; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 6px 12px; font-size: 0.85rem; cursor: pointer; text-transform: capitalize; }
 .chip[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; padding-bottom: 64px; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; scroll-margin-top: 16px; }
-.card:target { border-color: var(--accent); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; transition: border-color 0.15s, box-shadow 0.15s; }
+.card:hover { box-shadow: var(--shadow); }
+.card:target, .card.spotlit { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow); }
 .card h3 { margin: 0; font-size: 1.05rem; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .card h3 a { color: var(--text); }
 .card p { margin: 0; color: var(--muted); font-size: 0.925rem; flex: 1; }
@@ -63,67 +159,312 @@ nav a { color: var(--muted); margin-left: 20px; font-size: 0.95rem; }
 .badge.progress { color: var(--wip); background: var(--wip-soft); }
 .badge.planned { color: var(--plan); background: var(--plan-soft); }
 .card .cmd { padding: 6px 6px 6px 10px; border-radius: 8px; background: var(--code); border-color: transparent; }
+.avail { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font-size: 0.72rem; font-weight: 600; border-radius: 6px; padding: 2px 7px; }
+.pill.ok { color: var(--ok); background: var(--ok-soft); }
+.pill.soon { color: var(--wip); background: var(--wip-soft); }
+.pill.plan { color: var(--plan); background: var(--plan-soft); }
 .links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; }
 .meta { font-size: 0.75rem; color: var(--muted); text-transform: capitalize; }
-.empty { color: var(--muted); padding: 24px 0 64px; display: none; }
-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 24px 16px; }
-@media (max-width: 520px) { nav a { margin-left: 14px; } nav a.hide-sm { display: none; } .hero { padding-top: 40px; } .stats { gap: 20px 28px; } }
+.promo { border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; color: #fff; background: linear-gradient(135deg, #2f5bd3, #5b3fd3); box-shadow: var(--shadow); }
+.promo .eyebrow { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.promo h3 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
+.promo p { margin: 0; color: rgba(255, 255, 255, 0.85); font-size: 0.93rem; flex: 1; }
+.promo .btn { background: #fff; color: #2449ad; }
+.empty { color: var(--muted); padding: 24px 0; display: none; }
+
+/* Author */
+.author { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
+.profile { display: flex; flex-direction: column; gap: 16px; position: sticky; top: calc(var(--stick) + 24px); }
+.who { display: flex; align-items: center; gap: 16px; }
+.who img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow); flex: none; }
+.avail-now { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 600; color: var(--ok); background: var(--ok-soft); border-radius: 999px; padding: 4px 10px; }
+.profile .where { margin: 8px 0 0; font-size: 0.88rem; }
+.profile h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); line-height: 1.15; margin: 0; }
+.profile p { color: var(--muted); margin: 0; }
+.profile .role { color: var(--accent); font-weight: 600; }
+.creds { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.creds li { font-size: 0.8rem; font-weight: 600; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; }
+.social { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.93rem; }
+.numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.numbers div { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 0.82rem; color: var(--muted); line-height: 1.35; }
+.numbers strong { display: block; font-size: 1.6rem; color: var(--accent); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 2px; }
+.pitch .sub { font-size: 1.05rem; margin: 28px 0 12px; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; }
+.service { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.service h4 { margin: 0 0 4px; font-size: 0.96rem; }
+.service p { margin: 0; color: var(--muted); font-size: 0.87rem; }
+.work { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.work li { color: var(--muted); font-size: 0.92rem; padding-left: 18px; position: relative; }
+.work li::before { content: ""; position: absolute; left: 2px; top: 0.6em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+.work b { color: var(--text); }
+.proof { margin: 24px 0 0; padding: 16px 18px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 12px 12px 0; color: var(--muted); font-size: 0.93rem; }
+.proof b { color: var(--text); }
+
+/* FAQ */
+.faq { display: grid; gap: 10px; max-width: 860px; }
+.faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0 18px; }
+.faq summary { cursor: pointer; list-style: none; padding: 16px 28px 16px 0; font-weight: 600; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 1.3rem; font-weight: 400; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { margin: 0 0 16px; color: var(--muted); font-size: 0.95rem; }
+
+/* CTA band */
+.cta { margin: 8px 0 64px; border-radius: 20px; padding: 44px 32px; text-align: center; color: #fff; background: radial-gradient(1200px 400px at 10% -20%, #5b7cf0 0%, transparent 60%), linear-gradient(135deg, #1f3f9e, #3b2aa8); box-shadow: var(--shadow); }
+.cta h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); margin: 0 0 10px; }
+.cta p { margin: 0 auto 24px; max-width: 58ch; color: rgba(255, 255, 255, 0.85); }
+.cta .actions { justify-content: center; margin: 0; }
+.cta .btn { background: #fff; color: #2449ad; }
+.cta .btn.ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+
+footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: 28px 20px; }
+footer nav { gap: 8px 18px; flex-wrap: wrap; }
+footer nav a { font-size: 0.88rem; }
+
+.show-sm { display: none; }
+@media (max-width: 960px) { .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .author { grid-template-columns: 1fr; gap: 36px; } .profile { position: static; } .hide-md { display: none; } }
+@media (max-width: 560px) {
+  .wrap { padding: 0 16px; }
+  nav { gap: 16px; } .hide-sm { display: none; } .show-sm { display: inline; }
+  .bar { height: 60px; }
+  .hero { padding-top: 36px; padding-bottom: 32px; } .hero .lead { font-size: 1.05rem; }
+  .actions .btn { flex: 1 1 auto; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; }
+  .byline { align-items: flex-start; }
+  section.block { padding: 40px 0; }
+  .panel { padding: 18px; }
+  .controls { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .controls input { width: 100%; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+  .who img { width: 72px; height: 72px; }
+  .numbers strong { font-size: 1.35rem; }
+  .spot .wrap { flex-wrap: nowrap; gap: 10px; padding-top: 8px; padding-bottom: 8px; }
+  .spot p { flex: 1 1 auto; font-size: 0.85rem; line-height: 1.4; }
+  .cta { padding: 32px 18px; border-radius: 16px; } .cta .actions { flex-direction: column; }
+  footer .wrap { flex-direction: column; }
+}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/">hs<span>works</span></a>
-    <nav>
+<a class="skip" href="#libraries">Skip to libraries</a>
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="hsworks by {{DEV_NAME}}, home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><text x="16" y="21.5" font-family="system-ui,Segoe UI,sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">hs</text></svg>
+      <span class="name"><b>hs<span>works</span></b><small>by {{DEV_NAME}}</small></span>
+    </a>
+    <nav aria-label="Main">
       <a href="#libraries">Libraries</a>
-      <a class="hide-sm" href="https://www.npmjs.com/org/hsworks">npm</a>
-      <a class="hide-sm" href="https://pypi.org/search/?q=hsworks">PyPI</a>
-      <a href="{{REPO_URL}}">GitHub</a>
+      <a class="hide-sm" href="#compatibility">Compatibility</a>
+      <a href="#author">About</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+      <a class="hide-md" href="{{REPO_URL}}">GitHub</a>
     </nav>
+  </div>
+  <div class="spot" id="spot" role="region" aria-label="Library spotlight">
+    <div class="wrap">
+      <p><span id="spot-from"></span>You're viewing <strong id="spot-name"></strong>, built by {{DEV_NAME}}<span class="hide-sm">, {{DEV_TITLE}} in {{DEV_COUNTRY}}. Need help shipping something like it in your product?</span><span class="show-sm">. Need help with your product?</span></p>
+      <a class="btn" id="spot-cta" href="{{DEV_LINK:spotlight}}"><span class="hide-sm">Book a free 30-min call</span><span class="show-sm">Free call</span></a>
+      <a class="hide-sm" id="spot-mail" href="mailto:{{DEV_EMAIL}}?subject=Project%20enquiry%20via%20hsworks">{{DEV_EMAIL}}</a>
+      <button class="x" type="button" id="spot-close" aria-label="Dismiss">×</button>
+    </div>
   </div>
 </header>
 
 <main>
   <section class="hero wrap">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>{{HERO_BADGE}}</span>
     <h1>Small libraries that do one thing well.</h1>
-    <p>Focused, fully typed, zero-dependency utilities for JavaScript/TypeScript and Python. Every library ships with the same behaviour in both languages, tested against shared test vectors.</p>
+    <p class="lead">{{COUNT_TOTAL}} focused, fully typed, zero-dependency utilities for JavaScript/TypeScript and Python. Every library behaves the same in both languages, verified against shared test vectors and tested on Node {{NODE_RANGE}} and Python {{PY_RANGE}}.</p>
     <div class="install">
       <div class="cmd"><code><span class="eco">npm</span>npm install @hsworks/&lt;name&gt;</code></div>
-      <div class="cmd"><code><span class="eco">pip</span>pip install hsworks-&lt;name&gt;</code></div>
+      <div class="cmd"><code><span class="eco">pip</span>pip install hsworks-&lt;name&gt;</code>{{PIP_NOTE}}</div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="#libraries">Browse {{COUNT_TOTAL}} libraries</a>
+      <a class="btn ghost" href="{{DEV_LINK:hero-cta}}" data-cta="hero">Hire the author</a>
+    </div>
+    <div class="byline">
+      <img src="{{DEV_IMAGE}}" alt="{{DEV_NAME}}" width="44" height="44" loading="eager" decoding="async">
+      <span>Built and maintained by <a href="{{DEV_LINK:hero-byline}}">{{DEV_NAME}}</a>, a {{DEV_TITLE}} in {{DEV_LOCATION}}, working with teams worldwide. <a href="#author">Available for projects</a></span>
     </div>
     <div class="stats">
-      <div><strong>{{COUNT_TOTAL}}</strong>libraries planned</div>
-      <div><strong>{{COUNT_AVAILABLE}}</strong>available now</div>
-      <div><strong>2</strong>languages</div>
-      <div><strong>0</strong>runtime dependencies</div>
+      {{STATS}}
     </div>
   </section>
 
-  <section id="libraries" class="wrap">
+  <section class="block wrap" id="compatibility">
+    <div class="head">
+      <span class="eyebrow">Availability &amp; compatibility</span>
+      <h2>Production-ready on the runtimes you use.</h2>
+      <p>Every commit runs lint, type checks and tests on each supported runtime in CI. Availability below is checked against the npm and PyPI registries on every site build.</p>
+    </div>
+    <div class="panels">
+      <div class="panel">
+        <h3>Registry availability</h3>
+        <div class="row gap"><span><span class="logo npm sm" aria-hidden="true">npm</span> npm · <code>@hsworks/*</code></span><span class="{{NPM_CLASS}}">{{NPM_STATUS}}</span></div>
+        <div class="meter {{NPM_CLASS}}" role="img" aria-label="{{COUNT_NPM}} of {{COUNT_TOTAL}} on npm"><i style="width: {{NPM_PCT}}"></i></div>
+        <div class="row"><span><b>{{COUNT_NPM}}</b> / {{COUNT_TOTAL}} libraries</span></div>
+        <div class="row gap"><span><span class="logo py sm" aria-hidden="true">Py</span> PyPI · <code>hsworks-*</code></span><span class="{{PYPI_CLASS}}">{{PYPI_STATUS}}</span></div>
+        <div class="meter {{PYPI_CLASS}}" role="img" aria-label="{{COUNT_PYPI}} of {{COUNT_TOTAL}} on PyPI"><i style="width: {{PYPI_PCT}}"></i></div>
+        <div class="row"><span><b>{{COUNT_PYPI}}</b> / {{COUNT_TOTAL}} libraries</span></div>
+      </div>
+      <div class="panel">
+        <h3><span class="logo node" aria-hidden="true">JS</span>Node.js &amp; TypeScript</h3>
+        <div class="vers" aria-label="Tested Node.js versions">{{TESTED_NODE}}</div>
+        <p>Tested on Node {{NODE_RANGE}} in CI. Ships ESM and CommonJS with bundled TypeScript declarations, built with strict TypeScript. Libraries that aren't Node-specific also run in modern browsers.</p>
+      </div>
+      <div class="panel">
+        <h3><span class="logo py" aria-hidden="true">Py</span>Python</h3>
+        <div class="vers" aria-label="Tested Python versions">{{TESTED_PY}}</div>
+        <p>Tested on Python {{PY_RANGE}} in CI. Fully type-hinted with <code>py.typed</code>, checked with mypy and ruff, and imported as <code>hsworks.&lt;name&gt;</code>.</p>
+      </div>
+    </div>
+    <ul class="quality">
+      <li><span><b>Zero runtime dependencies</b>, so there's nothing extra in your supply chain</span></li>
+      <li><span><b>90%+ test coverage</b> enforced on every package</span></li>
+      <li><span><b>Same API in JS and Python</b>, checked with shared test vectors</span></li>
+      <li><span><b>npm provenance</b>: every release is built and published from GitHub Actions</span></li>
+      <li><span><b>Clear errors</b>: invalid input throws documented errors</span></li>
+      <li><span><b>MIT licensed</b> and free for commercial use</span></li>
+    </ul>
+    <a class="ci" href="{{CI_URL}}"><img src="{{CI_BADGE}}" alt="CI status" width="100" height="20" loading="lazy"> View the latest test runs on GitHub Actions</a>
+  </section>
+
+  <section id="libraries" class="block wrap">
+    <div class="head">
+      <span class="eyebrow">Catalogue</span>
+      <h2>Find the library you need.</h2>
+      <p>Search by name or purpose, or filter by category. Every card links to the source, the registry page and install command. Questions about a library? Email <a href="mailto:{{HSWORKS_EMAIL}}?subject=hsworks%20question">{{HSWORKS_EMAIL}}</a>.</p>
+    </div>
     <div class="controls">
-      <input id="q" type="search" placeholder="Search libraries" aria-label="Search libraries">
+      <input id="q" type="search" placeholder="Search {{COUNT_TOTAL}} libraries, e.g. retry, slug, cron" aria-label="Search libraries">
       <div class="chips" role="group" aria-label="Filter by category">{{CHIPS}}</div>
     </div>
     <div class="grid" id="grid">
 {{CARDS}}
     </div>
-    <p class="empty" id="empty">No libraries match your search.</p>
+    <p class="empty" id="empty">No libraries match your search. <a href="{{DEV_LINK:empty-search}}">Need something custom? Let's talk.</a></p>
+  </section>
+
+  <section class="block wrap" id="author">
+    <div class="author">
+      <div class="profile">
+        <div class="who">
+          <img src="{{DEV_IMAGE}}" alt="{{DEV_NAME}}, {{DEV_TITLE}} in {{DEV_LOCATION}}" width="96" height="96" loading="lazy" decoding="async">
+          <div>
+            <span class="avail-now"><span class="dot" aria-hidden="true"></span>Available for new projects</span>
+            <p class="where">{{DEV_LOCATION}} · works with teams worldwide</p>
+          </div>
+        </div>
+        <span class="role">The engineer behind hsworks</span>
+        <h2>{{DEV_NAME}}: full stack &amp; AI engineer in {{DEV_COUNTRY}}, building for teams worldwide.</h2>
+        <p>I build full-stack web apps, AI-powered features and cloud backends using AI-native workflows, with the test automation and CI/CD that keep them from breaking. These libraries get the same care with tests, types and docs as my client work.</p>
+        <ul class="creds" aria-label="Credentials">
+          <li>7+ years building for the web</li>
+          <li>AWS Community Builder 2026</li>
+          <li>2× Hackathon Champion</li>
+          <li>ISTQB &amp; AWS certified</li>
+        </ul>
+        <div class="actions" style="margin-top: 4px">
+          <a class="btn" href="{{DEV_LINK:author-cta}}" data-cta="author">Book a free 30-min call</a>
+          <a class="btn ghost" href="{{DEV_LINK:author-work}}">See my work</a>
+        </div>
+        <div class="social">
+          <a href="{{DEV_LINK:author-site}}">harshasuraweera.com</a>
+          <a href="mailto:{{DEV_EMAIL}}?subject=Project%20enquiry%20via%20hsworks">{{DEV_EMAIL}}</a>
+          <a href="{{DEV_LINKEDIN}}">LinkedIn</a>
+          <a href="{{DEV_GITHUB}}">GitHub</a>
+          <a href="{{DEV_MEDIUM}}">Medium</a>
+        </div>
+      </div>
+      <div class="pitch">
+        <div class="numbers">
+          <div><strong>25+</strong>products shipped</div>
+          <div><strong>95%</strong>fewer critical live bugs</div>
+          <div><strong>200K+</strong>daily requests handled</div>
+          <div><strong>80%</strong>faster regression testing</div>
+        </div>
+        <h3 class="sub">What I can build for you</h3>
+        <div class="services">
+          <div class="service"><h4>AI-native product development</h4><p>MVPs and new features built fast with Claude Code, Cursor and Copilot, with reviews and tests so speed never turns into bugs.</p></div>
+          <div class="service"><h4>Full-stack web apps</h4><p>React and Next.js frontends with Node.js or Python APIs, PostgreSQL or DynamoDB, deployed on AWS.</p></div>
+          <div class="service"><h4>AI features, agents &amp; automation</h4><p>LLM integrations, AI gateways, MCP tools and document-to-action pipelines that do real work.</p></div>
+          <div class="service"><h4>Cloud, serverless &amp; DevOps</h4><p>AWS Lambda, API Gateway, DynamoDB and Step Functions, shipped through GitHub Actions pipelines.</p></div>
+          <div class="service"><h4>Test automation &amp; quality</h4><p>Playwright frameworks, AI-assisted test generation, load testing and accessibility checks.</p></div>
+          <div class="service"><h4>Libraries &amp; team enablement</h4><p>Custom packages like these, plus Copilot, Cursor and Claude rollouts with training for your team.</p></div>
+        </div>
+        <h3 class="sub">Selected work</h3>
+        <ul class="work">
+          <li><b>AI gateway for a fintech chatbot</b>: one secure entry point between users and the AI models.</li>
+          <li><b>AI module that turns API specs into tests</b>: generates test cases and scripts from OpenAPI, cURL and business docs.</li>
+          <li><b>Zero critical defects at 200K requests/day</b> on an enterprise AWS serverless platform.</li>
+          <li><b>25+ websites and online stores</b> for international clients, with 3× organic traffic growth.</li>
+        </ul>
+        <div class="proof"><b>Senior expertise without the overhead.</b> Start in about a week, project-based pricing, and build, AI and quality in one engineer. Hours overlap with US mornings and UK/EU afternoons, with replies within 24 hours on weekdays. <a href="{{DEV_LINK:author-proof}}">See how it works</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="faq">
+    <div class="head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common questions</h2>
+      <p>About the libraries, and about working with {{DEV_NAME}}.</p>
+    </div>
+    <div class="faq">
+{{FAQ}}
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta">
+      <h2>Have a project in mind?</h2>
+      <p>Whether you're a startup in {{DEV_COUNTRY}} or a team abroad, tell me what you're building. The first call is free, takes 30 minutes and comes with no obligation. If I can't help, I'll say so.</p>
+      <div class="actions">
+        <a class="btn" href="{{DEV_LINK:cta-band}}" data-cta="band">Start at harshasuraweera.com</a>
+        <a class="btn ghost" href="mailto:{{DEV_EMAIL}}?subject=Project%20enquiry%20via%20hsworks">Email {{DEV_EMAIL}}</a>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>hsworks · MIT licensed</span>
-    <span>Last updated {{UPDATED}}</span>
+    <span>hsworks · MIT licensed · Built by <a href="{{DEV_LINK:footer}}">{{DEV_NAME}}</a>, software &amp; AI engineer in {{DEV_LOCATION}} · Updated {{UPDATED}}</span>
+    <nav aria-label="Footer">
+      <a href="{{DEV_LINK:footer-site}}">harshasuraweera.com</a>
+      <a href="mailto:{{HSWORKS_EMAIL}}?subject=hsworks%20question" title="Questions about hsworks libraries">{{HSWORKS_EMAIL}}</a>
+      <a href="https://www.npmjs.com/org/hsworks">npm</a>
+      <a href="https://pypi.org/search/?q=hsworks">PyPI</a>
+      <a href="{{REPO_URL}}">GitHub</a>
+      <a href="{{DEV_LINKEDIN}}">LinkedIn</a>
+      <a href="{{DEV_LINK:footer-hire}}">Hire me</a>
+    </nav>
   </div>
 </footer>
 
 <script>
 (() => {
+  const root = document.documentElement;
+  const header = document.getElementById('top');
+  const setStick = () => root.style.setProperty('--stick', `${header.offsetHeight}px`);
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', setStick);
+  onScroll();
+  setStick();
+
+  // Catalogue search and category filter.
   const q = document.getElementById('q');
   const cards = [...document.querySelectorAll('.card')];
   const chips = [...document.querySelectorAll('.chip')];
+  const promo = document.querySelector('.promo');
   const empty = document.getElementById('empty');
   let cat = 'all';
   const apply = () => {
@@ -134,6 +475,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       c.hidden = !ok;
       if (ok) shown++;
     }
+    if (promo) promo.hidden = shown === 0;
     empty.style.display = shown ? 'none' : 'block';
   };
   q.addEventListener('input', apply);
@@ -144,6 +486,42 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       apply();
     });
   }
+
+  // Visitors arriving from npm/PyPI land on /#<library>: spotlight it and offer a contextual CTA.
+  const spot = document.getElementById('spot');
+  const spotCta = document.getElementById('spot-cta');
+  const ref = document.referrer;
+  const from = /npmjs\.(com|org)/.test(ref) ? 'npm' : /pypi\.org/.test(ref) ? 'pypi' : '';
+  const spotlight = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const card = id && document.getElementById(id);
+    for (const c of cards) c.classList.toggle('spotlit', c === card);
+    if (!card || !card.classList.contains('card') || sessionStorage.getItem('hsworks-spot-closed')) {
+      spot.classList.remove('show');
+      setStick();
+      return;
+    }
+    if (card.hidden) { q.value = ''; cat = 'all'; chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.cat === 'all'))); apply(); }
+    document.getElementById('spot-name').textContent = id;
+    document.getElementById('spot-from').textContent = from ? `Welcome from ${from === 'npm' ? 'npm' : 'PyPI'}! ` : '';
+    const url = new URL(spotCta.href);
+    url.searchParams.set('utm_campaign', from ? `spotlight-${from}` : 'spotlight');
+    url.searchParams.set('utm_content', id);
+    spotCta.href = url.toString();
+    document.getElementById('spot-mail').href =
+      `mailto:{{DEV_EMAIL}}?subject=${encodeURIComponent(`Project enquiry via hsworks (${id})`)}`;
+    spot.classList.add('show');
+    setStick();
+    requestAnimationFrame(() => card.scrollIntoView({ block: 'start' }));
+  };
+  document.getElementById('spot-close').addEventListener('click', () => {
+    sessionStorage.setItem('hsworks-spot-closed', '1');
+    spot.classList.remove('show');
+    setStick();
+  });
+  window.addEventListener('hashchange', spotlight);
+  spotlight();
+
   document.addEventListener('click', async (e) => {
     const btn = e.target.closest('.copy');
     if (!btn) return;
