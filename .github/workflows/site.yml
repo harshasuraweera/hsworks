@@ -9,8 +9,16 @@ on:
       - scripts/build-site.mjs
       - wrangler.jsonc
       - .github/workflows/site.yml
+      - .github/workflows/ci.yml
+      - package.json
       - packages/js/*/package.json
       - packages/py/*/pyproject.toml
+  # Availability is read from npm and PyPI at build time, so rebuild after releases and daily.
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  schedule:
+    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:

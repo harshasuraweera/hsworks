@@ -386,11 +386,16 @@ def test_format_offset_adversarial() -> None:
         format_offset(0, colon="false")  # type: ignore[arg-type]
 
 
+def _raise_not_found(key: str) -> None:
+    raise zoneinfo.ZoneInfoNotFoundError(key)
+
+
 def test_unavailable_tz_database(monkeypatch: pytest.MonkeyPatch) -> None:
     orig_tzpath = zoneinfo.TZPATH
     zoneinfo.reset_tzpath(to=[])
     zoneinfo.ZoneInfo.clear_cache()
     monkeypatch.setattr(zoneinfo, "available_timezones", set)
+    monkeypatch.setattr(zoneinfo._common, "load_tzdata", _raise_not_found)
     try:
         assert is_valid_time_zone("UTC") is True
         assert get_offset(0, "UTC") == 0

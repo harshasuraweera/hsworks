@@ -12,7 +12,47 @@
     "npmScope": "@hsworks",
     "pypiPrefix": "hsworks-",
     "author": "hsworks",
-    "siteUrl": "https://hsworks.harshasuraweera.com"
+    "siteUrl": "https://hsworks.harshasuraweera.com",
+    "contactEmail": "hsworks@harshasuraweera.com",
+    "developer": {
+      "name": "Harsha Suraweera",
+      "title": "Full Stack & AI-Native Engineer",
+      "location": "Colombo, Sri Lanka",
+      "locality": "Colombo",
+      "countryCode": "LK",
+      "countryName": "Sri Lanka",
+      "knowsAbout": [
+        "Full stack development",
+        "AI engineering",
+        "LLM integration",
+        "AI agents",
+        "Model Context Protocol (MCP)",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Node.js",
+        "Python",
+        "FastAPI",
+        "AWS Lambda",
+        "Serverless architecture",
+        "Cloudflare Workers",
+        "Test automation",
+        "Playwright",
+        "CI/CD"
+      ],
+      "awards": [
+        "AWS Community Builder 2026",
+        "Wiley Hackcelerate Champion 2025",
+        "Wiley Hackcelerate AI Edition Champion 2024",
+        "Best Upcoming Engineer of the Year 2023"
+      ],
+      "url": "https://harshasuraweera.com/",
+      "image": "https://harshasuraweera.com/images/harsha-suraweera.jpg",
+      "email": "hi@harshasuraweera.com",
+      "github": "https://github.com/harshasuraweera",
+      "linkedin": "https://www.linkedin.com/in/harsha-suraweera",
+      "medium": "https://medium.com/@harshasuraweera"
+    }
   },
   "scripts": {
     "new": "node scripts/new-lib.mjs",
