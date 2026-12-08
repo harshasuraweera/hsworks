@@ -3,13 +3,19 @@ name: Release
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: "Comma-separated PyPI package names to publish"
+        required: true
+        type: string
 
-# Publishing is off until the repository variable RELEASE_ENABLED is set to "true".
+# Automatic PyPI publishing also requires PYPI_RELEASE_ENABLED to be "true".
 concurrency: release-${{ github.ref }}
 
 jobs:
   npm:
-    if: vars.RELEASE_ENABLED == 'true'
+    if: vars.RELEASE_ENABLED == 'true' && github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 120   # controlled publishing waits between packages and backs off on HTTP 429
     permissions:
@@ -41,10 +47,45 @@ jobs:
           BACKOFF_MAX_MS: "40000"
           MAX_RETRIES: "4"
 
-  pypi:
-    if: vars.RELEASE_ENABLED == 'true'
+  pypi-pending:
+    if: >-
+      vars.RELEASE_ENABLED == 'true' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || vars.PYPI_RELEASE_ENABLED == 'true')
     runs-on: ubuntu-latest
-    environment: pypi
+    permissions:
+      contents: read
+    outputs:
+      packages: ${{ steps.pending.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: "3.13"
+      - name: Find versions not yet on PyPI
+        id: pending
+        shell: bash
+        env:
+          REQUESTED_PACKAGES: ${{ inputs.packages }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            pending=$(uv run --no-project python scripts/py-unpublished.py --packages "$REQUESTED_PACKAGES")
+          else
+            pending=$(uv run --no-project python scripts/py-unpublished.py)
+          fi
+          echo "Pending: $pending"
+          echo "packages=$pending" >> "$GITHUB_OUTPUT"
+
+  pypi:
+    needs: pypi-pending
+    if: needs.pypi-pending.outputs.packages != '[]'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi-${{ matrix.package }}
+    strategy:
+      max-parallel: 1
+      matrix:
+        package: ${{ fromJSON(needs.pypi-pending.outputs.packages) }}
     permissions:
       contents: read
       id-token: write        # PyPI trusted publishing
@@ -53,24 +94,21 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.0
         with:
           python-version: "3.13"
-      - name: Build and publish versions not yet on PyPI
+      - name: Build and publish package
         shell: bash
+        env:
+          PACKAGE_NAME: ${{ matrix.package }}
         run: |
-          pending=$(uv run --no-project python scripts/py-unpublished.py)
-          echo "Pending: $pending"
-          for name in $(echo "$pending" | python3 -c 'import json,sys; print(" ".join(json.load(sys.stdin)))'); do
-            rm -rf dist
-            uv build --package "$name" --out-dir dist
-            # Retry with exponential backoff (5s, 10s, 20s, 40s) when PyPI rate limits (HTTP 429).
-            attempt=0
-            until uv publish --trusted-publishing always dist/* 2> publish.err; do
-              cat publish.err
-              attempt=$((attempt + 1))
-              if grep -q "429" publish.err && [ "$attempt" -le 4 ]; then
-                sleep $((5 * 2 ** (attempt - 1)))
-              else
-                exit 1
-              fi
-            done
-            sleep 20   # spacing between package uploads
+          uv build --package "$PACKAGE_NAME" --out-dir dist
+          # Retry with exponential backoff (5s, 10s, 20s, 40s) when PyPI rate limits (HTTP 429).
+          attempt=0
+          until uv publish --trusted-publishing always dist/* 2> publish.err; do
+            cat publish.err
+            attempt=$((attempt + 1))
+            if grep -q "429" publish.err && [ "$attempt" -le 4 ]; then
+              sleep $((5 * 2 ** (attempt - 1)))
+            else
+              exit 1
+            fi
           done
+          sleep 20   # spacing between package uploads
