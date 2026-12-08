@@ -30,6 +30,8 @@ Releases are published only from GitHub Actions (`.github/workflows/release.yml`
 - JS: add a changeset (`npx changeset`). Merging opens a "Version Packages" PR, and merging that PR publishes to npm with provenance.
 - Python: bump `version` in the package's `pyproject.toml`. Any version not yet on PyPI is built and published.
 
+Opening a PR does not test PyPI publishing; the release workflow runs on pushes to `main`. Before enabling releases, preview the Python packages that would be published with `uv run --no-project python scripts/py-unpublished.py`: it checks every Python package and returns all versions not yet on PyPI.
+
 One-time setup per package:
 
 - PyPI: add a pending trusted publisher (owner `harshasuraweera`, repo `hsworks`, workflow `release.yml`, environment `pypi`).
