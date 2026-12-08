@@ -40,6 +40,9 @@ jobs:
       - run: uv sync --all-packages
       - run: uv run ruff check packages/py
       - run: uv run ruff format --check packages/py
+      - name: Test release scripts
+        if: matrix.python == '3.13'
+        run: uv run pytest scripts/test_py_unpublished.py
       - name: Type check and test each package
         shell: bash
         run: |
